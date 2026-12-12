@@ -14,6 +14,7 @@ import dgram from "node:dgram";
 import fs from "node:fs";
 import zlib from "node:zlib";
 import { Resolver } from "node:dns/promises";
+import { findUserByToken, isUserActive } from "./store.mjs";
 
 // ===================== CẤU HÌNH =====================
 const CONFIG = {
@@ -164,6 +165,21 @@ function forwardDnsUdp(queryBuf, upstreamIp = CONFIG.upstreamDns[0], timeoutMs =
   });
 }
 
+function resolveDohRoute(pathname) {
+  // Hỗ trợ cả URL chung (/combo-dns-query) và URL theo từng user (/u/<token>/combo-dns-query)
+  const userMatch = pathname.match(/^\/u\/([a-f0-9]{16,64})\/(combo-dns-query|dns-query|locket-dns-query|spotify-dns-query)$/);
+  if (userMatch) {
+    const token = userMatch[1];
+    const endpoint = `/${userMatch[2]}`;
+    const user = findUserByToken(token);
+    if (!user || !isUserActive(user)) {
+      return { domainSet: null, blockedByUserStatus: true, username: user?.username || token };
+    }
+    return { domainSet: getDomainSetForPath(endpoint), blockedByUserStatus: false, username: user.username };
+  }
+  return { domainSet: getDomainSetForPath(pathname), blockedByUserStatus: false, username: null };
+}
+
 function getDomainSetForPath(pathname) {
   if (pathname === "/dns-query" || pathname === "/locket-dns-query") return LOCKET_DOMAINS;
   if (pathname === "/spotify-dns-query") return SPOTIFY_DOMAINS;
@@ -207,8 +223,8 @@ export function createDohServer() {
         return;
       }
 
-      const domainSet = getDomainSetForPath(url.pathname);
-      if (!domainSet) {
+      const route = resolveDohRoute(url.pathname);
+      if (!route.domainSet && !route.blockedByUserStatus) {
         res.writeHead(404, { "content-type": "text/plain" });
         res.end("Not Found");
         return;
@@ -238,12 +254,12 @@ export function createDohServer() {
       }
 
       let dnsResponseBuf;
-      if (domainSet.has(parsed.qname)) {
+      if (route.domainSet && route.domainSet.has(parsed.qname)) {
         dnsResponseBuf = buildDnsResponse(parsed, CONFIG.vpsPublicIp);
-        log(`[DoH HIJACK] ${url.pathname} ${parsed.qname} (qtype=${parsed.qtype}) -> ${CONFIG.vpsPublicIp}`);
+        log(`[DoH HIJACK] ${route.username ? `@${route.username} ` : ""}${url.pathname} ${parsed.qname} (qtype=${parsed.qtype}) -> ${CONFIG.vpsPublicIp}`);
       } else {
         dnsResponseBuf = await forwardDnsUdp(dnsQueryBuf);
-        log(`[DoH PASS]   ${url.pathname} ${parsed.qname} (qtype=${parsed.qtype})`);
+        log(`[DoH PASS]   ${route.username ? `@${route.username} (inactive) ` : ""}${url.pathname} ${parsed.qname} (qtype=${parsed.qtype})`);
       }
 
       res.writeHead(200, {

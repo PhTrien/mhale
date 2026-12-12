@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MHALE — Kích Hoạt DNS & Locket Gold</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <div>
+          <div class="brand-title" id="siteTitle">MHALE Network Tools</div>
+          <div class="brand-sub">Kích hoạt DNS không VPN (.mobileconfig) &amp; Shadowrocket</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="/admin">Quản trị viên</a>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabDnsBtn" type="button">Phần 1: DNS Không VPN (.mobileconfig)</button>
+        <button class="tab-btn" id="tabSrBtn" type="button">Phần 2: Shadowrocket (Bật VPN)</button>
+      </div>
+
+      <!-- PHẦN 1: KÍCH HOẠT BẰNG USERNAME -->
+      <div id="panelDns">
+        <div class="hero-badge">⚡ Chỉ cài 1 file .mobileconfig — Không cần bật VPN</div>
+        <h1 class="hero-title">Kích hoạt tài khoản bằng Username</h1>
+        <p class="hero-desc">Nhập <strong>@username</strong> đã được quản trị viên cấp để kiểm tra trạng thái gói cước và tải hồ sơ DNS riêng cho thiết bị của bạn.</p>
+
+        <form class="activate-form" id="activateForm">
+          <input class="input" id="usernameInput" type="text" placeholder="Nhập username (ví dụ: bao138 hoặc @bao138)" autocomplete="off" required />
+          <button class="btn btn-primary" type="submit">Kiểm tra &amp; Kích hoạt</button>
+        </form>
+
+        <div id="resultBox" class="hidden" style="margin-top: 18px;"></div>
+      </div>
+
+      <!-- PHẦN 2: SHADOWROCKET -->
+      <div id="panelSr" class="hidden">
+        <div class="hero-badge">🚀 Full Suite — Bắt buộc bật VPN Shadowrocket</div>
+        <h1 class="hero-title">Cài đặt Module Shadowrocket</h1>
+        <p class="hero-desc">Hỗ trợ đầy đủ Locket Gold, Photobooth &amp; AI Looks, YouTube, Spotify, SoundCloud và chặn quảng cáo. Sao chép đường dẫn dưới đây rồi dán vào <strong>Shadowrocket → Config → Module → +</strong>:</p>
+        <div class="uc-box" style="margin-bottom: 12px;">
+          <div style="font-family: var(--font-mono); font-size: 12px; word-break: break-all; color: #7dd3fc;" id="srUrlText">
+            https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/module/mhale_Shadowrocket.module
+          </div>
+        </div>
+        <button class="btn btn-primary" id="copySrBtn" type="button">📋 Sao chép link Module Shadowrocket</button>
+      </div>
+    </section>
+
+    <section class="steps-grid" id="dnsGuideSection">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Tải hồ sơ bằng Safari</h4>
+        <p>Nhập username của bạn ở trên rồi bấm <strong>Tải Hồ Sơ DNS (.mobileconfig)</strong> bằng trình duyệt Safari trên iPhone → chọn <strong>Cho phép</strong>.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Cài đặt hồ sơ</h4>
+        <p>Vào <strong>Cài đặt → Đã tải về hồ sơ</strong> → chọn <strong>Cài đặt</strong> và nhập mật khẩu mở khóa máy.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Tin cậy chứng chỉ Root CA</h4>
+        <p>Vào <strong>Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận</strong> → bật công tắc xanh cho <strong>Mhale Root CA</strong>.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4>Chọn DNS (Không cần VPN)</h4>
+        <p>Vào <strong>Cài đặt chung → VPN &amp; Quản lý thiết bị → DNS</strong> → chọn cấu hình <strong>MHALE</strong>. Đóng hẳn app Locket rồi mở lại.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/activate.js"></script>
+</body>
+</html>

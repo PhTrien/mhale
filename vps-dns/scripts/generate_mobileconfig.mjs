@@ -82,7 +82,16 @@ ${domainXml}
         </dict>`;
 }
 
-export function generateMobileConfig({ caBase64Der, serverIp, dohDomain, displayName = "Mhale DNS", caDisplayName = "Mhale Root CA", identifier = "com.mhale.dns.profile" }) {
+export function generateMobileConfig({
+  caBase64Der,
+  serverIp,
+  dohDomain,
+  displayName = "Mhale DNS",
+  caDisplayName = "Mhale Root CA",
+  identifier = "com.mhale.dns.profile",
+  userToken = "",
+  preferredPlan = "combo",
+}) {
   const rootUuid = crypto.randomUUID();
   const caUuid = crypto.randomUUID();
   const comboUuid = crypto.randomUUID();
@@ -110,12 +119,13 @@ export function generateMobileConfig({ caBase64Der, serverIp, dohDomain, display
   const comboDomains = [...locketDomains, ...spotifyDomains];
 
   const cleanDomain = dohDomain.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  const pathPrefix = userToken ? `/u/${userToken}` : "";
 
   const comboPayload = buildDnsPayload({
     uuid: comboUuid,
     displayName: "Locket + Spotify (Combo)",
     description: "Áp dụng cả Locket Gold & Spotify Premium (Không cần bật VPN)",
-    serverUrl: `https://${cleanDomain}/combo-dns-query`,
+    serverUrl: `https://${cleanDomain}${pathPrefix}/combo-dns-query`,
     serverIp,
     domains: comboDomains,
   });
@@ -124,7 +134,7 @@ export function generateMobileConfig({ caBase64Der, serverIp, dohDomain, display
     uuid: locketUuid,
     displayName: "Locket Gold DNS",
     description: "Chỉ áp dụng cho Locket Gold (Không cần bật VPN)",
-    serverUrl: `https://${cleanDomain}/dns-query`,
+    serverUrl: `https://${cleanDomain}${pathPrefix}/dns-query`,
     serverIp,
     domains: locketDomains,
   });
@@ -133,10 +143,17 @@ export function generateMobileConfig({ caBase64Der, serverIp, dohDomain, display
     uuid: spotifyUuid,
     displayName: "Spotify Premium DNS",
     description: "Chỉ áp dụng cho Spotify (Không cần bật VPN)",
-    serverUrl: `https://${cleanDomain}/spotify-dns-query`,
+    serverUrl: `https://${cleanDomain}${pathPrefix}/spotify-dns-query`,
     serverIp,
     domains: spotifyDomains,
   });
+
+  const orderedPayloads =
+    preferredPlan === "locket"
+      ? [locketPayload, comboPayload, spotifyPayload]
+      : preferredPlan === "spotify"
+        ? [spotifyPayload, comboPayload, locketPayload]
+        : [comboPayload, locketPayload, spotifyPayload];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -178,14 +195,8 @@ export function generateMobileConfig({ caBase64Der, serverIp, dohDomain, display
             <integer>1</integer>
         </dict>
 
-        <!-- 2. DNS 1: Locket + Spotify (Combo) [MẶC ĐỊNH] -->
-${comboPayload}
-
-        <!-- 3. DNS 2: Locket Gold DNS -->
-${locketPayload}
-
-        <!-- 4. DNS 3: Spotify Premium DNS -->
-${spotifyPayload}
+        <!-- 2. Các cấu hình Encrypted DNS (DoH) -->
+${orderedPayloads.join("\n\n")}
     </array>
 </dict>
 </plist>

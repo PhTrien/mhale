@@ -160,14 +160,20 @@ File `mhale_dns.mobileconfig` vừa sinh ra có thể:
    sudo systemctl restart nginx
    ```
 
-### Bước 9: Bật dịch vụ `mhale-dns-mitm` chạy nền 24/7 bằng `systemd`
+### Bước 9: Bật dịch vụ `mhale-dns-mitm` và `mhale-web` chạy nền 24/7 bằng `systemd`
 
 ```bash
 sudo cp /opt/mhale/vps-dns/systemd/mhale-dns-mitm.service /etc/systemd/system/
+sudo cp /opt/mhale/vps-dns/systemd/mhale-web.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now mhale-dns-mitm
-sudo systemctl status mhale-dns-mitm
+sudo systemctl enable --now mhale-dns-mitm mhale-web
+sudo systemctl status mhale-dns-mitm mhale-web
 ```
+
+Sau khi bật xong:
+- **Trang kích hoạt bằng `@username` cho khách:** `https://doh.yourdomain.com/`
+- **Trang quản trị người dùng (Admin Dashboard):** `https://doh.yourdomain.com/admin` (đăng nhập bằng `ADMIN_PASSWORD` trong `.env`)
+  - Tạo khách hàng mới theo `@username`, chọn gói DNS (`9in1`, `Combo`, `Locket`, `Spotify`), chỉnh hạn mức Ảnh AI, gia hạn (`+7/+30/+90/+365 ngày` hoặc `Vĩnh viễn 2099`), bật/tắt trạng thái (tắt là DoH tự ngắt ngay lập tức!), khóa/mở link tải `.mobileconfig`, mở lại lượt cài DNS và copy tin nhắn nhanh gửi khách.
 
 Kiểm tra nhanh từ VPS:
 ```bash
@@ -177,7 +183,7 @@ curl -s https://doh.yourdomain.com/health
 
 Xem log realtime khi iPhone kết nối:
 ```bash
-sudo journalctl -u mhale-dns-mitm -f
+sudo journalctl -u mhale-dns-mitm -u mhale-web -f
 ```
 
 ---

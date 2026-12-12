@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MHALE Admin — Quản Lý Người Dùng DNS</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <div>
+          <div class="brand-title">MHALE Admin Dashboard</div>
+          <div class="brand-sub">Quản lý kích hoạt Username, gói DNS, gia hạn &amp; khóa link tải</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="/">Trang kích hoạt</a>
+        <button class="btn btn-sm btn-red hidden" id="logoutBtn" type="button">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- LOGIN BOX -->
+    <section class="hero-card" id="loginCard" style="max-width: 420px;">
+      <div class="hero-badge">🔐 Khu vực quản trị</div>
+      <h2 class="hero-title" style="font-size: 20px;">Đăng nhập Admin</h2>
+      <p class="hero-desc">Nhập mật khẩu quản trị (`ADMIN_PASSWORD` trong file `.env`).</p>
+      <form id="loginForm" style="display:flex; flex-direction:column; gap:10px;">
+        <input class="input" id="adminPasswordInput" type="password" placeholder="Mật khẩu quản trị..." required />
+        <button class="btn btn-primary" type="submit">Đăng nhập</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <main id="dashboard" class="hidden">
+      <section class="stats-grid" id="statsGrid"></section>
+
+      <section class="toolbar">
+        <div class="toolbar-left">
+          <input class="input" id="searchInput" type="text" placeholder="🔍 Tìm @username hoặc UID..." />
+          <select class="select" id="filterSelect" style="width:auto; min-width:155px;">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="active">Đang Bật</option>
+            <option value="inactive">Đang Tắt / Hết Hạn</option>
+            <option value="locked">Đang Khóa Link Tải</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="openAddModalBtn" type="button">+ Thêm khách hàng mới</button>
+      </section>
+
+      <section class="users-grid" id="usersGrid"></section>
+    </main>
+  </div>
+
+  <!-- MODAL THÊM / SỬA KHÁCH HÀNG -->
+  <div class="modal-backdrop" id="userModal">
+    <div class="modal">
+      <div class="modal-title" id="userModalTitle">Thêm khách hàng mới</div>
+      <form id="userForm" style="display:flex; flex-direction:column; gap:10px;">
+        <input type="hidden" id="fId" />
+        <div class="field-row">
+          <div class="field">
+            <label>Username (không cần @)</label>
+            <input class="input" id="fUsername" placeholder="vd: bao138" required />
+          </div>
+          <div class="field">
+            <label>UID (để trống tự tạo)</label>
+            <input class="input" id="fUid" placeholder="vd: YDGR178xAA..." />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Gói cước hiển thị</label>
+            <input class="input" id="fPackageName" value="LOCKETGOLD 💛 Vĩnh Viễn" />
+          </div>
+          <div class="field">
+            <label>Nhãn CTV</label>
+            <input class="input" id="fCtvLabel" value="CTV: Bạn (#99120)" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Gói DNS</label>
+            <select class="select" id="fDnsPlan">
+              <option value="all9">9in1 (Tất cả 9 App)</option>
+              <option value="combo">Locket + Spotify (Combo)</option>
+              <option value="locket">Locket Gold DNS</option>
+              <option value="spotify">Spotify Premium DNS</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Số máy cài tối đa</label>
+            <input class="input" id="fMaxDevices" type="number" min="1" max="20" value="2" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Hạn sử dụng (ISO / YYYY-MM-DD)</label>
+            <input class="input" id="fExpiresAt" value="2099-12-31 23:59:59" />
+          </div>
+          <div class="field">
+            <label>Ảnh đại diện URL (tùy chọn)</label>
+            <input class="input" id="fAvatarUrl" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Chế độ Ảnh AI</label>
+            <select class="select" id="fAiMode">
+              <option value="total">Tổng lượt</option>
+              <option value="daily">Theo ngày</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Hạn mức Ảnh AI (trống = ∞)</label>
+            <input class="input" id="fAiLimit" type="number" min="0" placeholder="∞ Không giới hạn" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" type="button" data-close="userModal">Hủy</button>
+          <button class="btn btn-primary" type="submit">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL GIA HẠN -->
+  <div class="modal-backdrop" id="extendModal">
+    <div class="modal" style="max-width: 390px;">
+      <div class="modal-title" id="extendModalTitle">Gia hạn cho khách</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn" data-extend-days="7">+7 Ngày</button>
+        <button class="btn" data-extend-days="30">+30 Ngày (1 Tháng)</button>
+        <button class="btn" data-extend-days="90">+90 Ngày (3 Tháng)</button>
+        <button class="btn btn-blue-soft" data-extend-days="365">+365 Ngày (1 Năm)</button>
+      </div>
+      <button class="btn btn-amber" id="extendPermanentBtn" style="width:100%;">💛 Gia hạn Vĩnh Viễn (2099)</button>
+      <div class="modal-actions">
+        <button class="btn" type="button" data-close="extendModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>

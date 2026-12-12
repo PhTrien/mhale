@@ -1,6 +1,7 @@
-# Local secrets & generated certs on VPS
+# Local secrets, DB & generated certs on VPS
 vps-dns/.env
 vps-dns/certs/
+vps-dns/data/
 vps-dns/*.mobileconfig
 
 # Local prompt / OS files
