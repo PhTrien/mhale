@@ -1,0 +1,380 @@
+# --- Google Ads / AdMob / DoubleClick ---
+DOMAIN-SUFFIX,adservice.google.com
+DOMAIN-SUFFIX,adservice.google.com.vn
+DOMAIN-SUFFIX,admob.com
+DOMAIN-SUFFIX,app-measurement.com
+DOMAIN-SUFFIX,googleadservices.com
+DOMAIN-SUFFIX,googlesyndication.com
+DOMAIN-SUFFIX,doubleclick.net
+DOMAIN-SUFFIX,ads.google.com
+DOMAIN-SUFFIX,pagead-googlehosted.l.google.com
+DOMAIN-KEYWORD,googleads
+
+# --- Facebook / Meta Ads ---
+DOMAIN-SUFFIX,an.facebook.com
+DOMAIN-SUFFIX,ads.facebook.com
+DOMAIN-SUFFIX,adtago.s3.amazonaws.com
+DOMAIN-SUFFIX,pixel.facebook.com
+
+# --- Unity Ads ---
+DOMAIN-SUFFIX,unityads.unity3d.com
+DOMAIN-SUFFIX,ads.unity3d.com
+DOMAIN-KEYWORD,unityads
+
+# --- AppLovin / MAX ---
+DOMAIN-SUFFIX,applovin.com
+DOMAIN-SUFFIX,applvn.com
+DOMAIN-KEYWORD,applovin
+
+# --- IronSource / LevelPlay ---
+DOMAIN-SUFFIX,ironsrc.com
+DOMAIN-SUFFIX,supersonicads.com
+DOMAIN-KEYWORD,ironsource
+
+# --- Vungle / Liftoff ---
+DOMAIN-SUFFIX,vungle.com
+DOMAIN-SUFFIX,liftoff.io
+DOMAIN-KEYWORD,vungle
+
+# --- Chartboost ---
+DOMAIN-SUFFIX,chartboost.com
+DOMAIN-KEYWORD,chartboost
+
+# --- InMobi ---
+DOMAIN-SUFFIX,inmobi.com
+DOMAIN-KEYWORD,inmobi
+
+# --- Mintegral / Mobvista ---
+DOMAIN-SUFFIX,mintegral.com
+DOMAIN-SUFFIX,rayjump.com
+DOMAIN-SUFFIX,mobvista.com
+DOMAIN-KEYWORD,mintegral
+
+# --- AdColony / Digital Turbine ---
+DOMAIN-SUFFIX,adcolony.com
+DOMAIN-SUFFIX,digitalturbine.com
+DOMAIN-KEYWORD,adcolony
+
+# --- MoPub (Twitter) ---
+DOMAIN-SUFFIX,mopub.com
+DOMAIN-KEYWORD,mopub
+
+# --- Fyber / Digital Turbine ---
+DOMAIN-SUFFIX,fyber.com
+DOMAIN-SUFFIX,inner-active.mobi
+
+# --- Smaato ---
+DOMAIN-SUFFIX,smaato.com
+DOMAIN-SUFFIX,smaato.net
+
+# --- Tapjoy ---
+DOMAIN-SUFFIX,tapjoy.com
+DOMAIN-KEYWORD,tapjoy
+
+# --- Pangle (TikTok Ads / ByteDance) ---
+DOMAIN-SUFFIX,pangleglobal.com
+DOMAIN-SUFFIX,pglstatp-toutiao.com
+DOMAIN-KEYWORD,pangleglobal
+
+# --- Amazon Ads ---
+DOMAIN-SUFFIX,amazon-adsystem.com
+DOMAIN-SUFFIX,aan.amazon.com
+
+# --- StartApp / Start.io ---
+DOMAIN-SUFFIX,startapp.com
+DOMAIN-SUFFIX,start.io
+DOMAIN-KEYWORD,startapp
+
+# --- Ogury ---
+DOMAIN-SUFFIX,ogury.com
+
+# --- Yahoo / Flurry ---
+DOMAIN-SUFFIX,flurry.com
+DOMAIN-SUFFIX,ads.yahoo.com
+DOMAIN-SUFFIX,analytics.yahoo.com
+
+# --- Criteo ---
+DOMAIN-SUFFIX,criteo.com
+DOMAIN-SUFFIX,criteo.net
+DOMAIN-SUFFIX,emailretargeting.com
+
+# --- Teads (Video Ads) ---
+DOMAIN-SUFFIX,teads.tv
+DOMAIN-SUFFIX,teads.com
+
+# --- PubMatic ---
+DOMAIN-SUFFIX,pubmatic.com
+
+# --- OpenX ---
+DOMAIN-SUFFIX,openx.net
+DOMAIN-SUFFIX,openx.com
+
+# --- Index Exchange ---
+DOMAIN-SUFFIX,casalemedia.com
+
+# --- SmartAdServer ---
+DOMAIN-SUFFIX,smartadserver.com
+DOMAIN-SUFFIX,sascdn.com
+
+# --- AdRoll ---
+DOMAIN-SUFFIX,adroll.com
+
+# --- Media.net ---
+DOMAIN-SUFFIX,media.net
+
+# --- RevContent / MGID / Content Ads ---
+DOMAIN-SUFFIX,revcontent.com
+DOMAIN-SUFFIX,mgid.com
+DOMAIN-SUFFIX,contentad.net
+
+# --- ShareThrough / TripleLift / Nativo ---
+DOMAIN-SUFFIX,sharethrough.com
+DOMAIN-SUFFIX,triplelift.com
+DOMAIN-SUFFIX,nativo.com
+
+# --- Yandex Ads ---
+DOMAIN-SUFFIX,an.yandex.ru
+DOMAIN-SUFFIX,yandexadexchange.net
+
+# --- Baidu / Tencent Ads ---
+DOMAIN-SUFFIX,pos.baidu.com
+DOMAIN-SUFFIX,cpro.baidu.com
+DOMAIN-SUFFIX,e.qq.com
+DOMAIN-SUFFIX,gdt.qq.com
+
+# --- Ad Verification / Viewability ---
+DOMAIN-SUFFIX,moat.com
+DOMAIN-SUFFIX,moatads.com
+DOMAIN-SUFFIX,doubleverify.com
+DOMAIN-SUFFIX,integralads.com
+DOMAIN-SUFFIX,adsafeprotected.com
+
+# --- TikTok Ads ---
+DOMAIN-SUFFIX,ads.tiktok.com
+DOMAIN-SUFFIX,analytics.tiktok.com
+DOMAIN-SUFFIX,ct.tiktok.com
+
+# --- Additional Ad Networks ---
+DOMAIN-SUFFIX,adform.net
+DOMAIN-SUFFIX,adnxs.com
+DOMAIN-SUFFIX,adzerk.net
+DOMAIN-SUFFIX,adtech.com
+DOMAIN-SUFFIX,adition.com
+DOMAIN-SUFFIX,adzerk.com
+
+# --- New Ad Networks (2025-2026) ---
+DOMAIN-SUFFIX,verve.com
+DOMAIN-SUFFIX,pubnative.net
+DOMAIN-SUFFIX,appmetrica.yandex.com
+DOMAIN-SUFFIX,report.appmetrica.yandex.net
+DOMAIN-SUFFIX,moloco.com
+DOMAIN-KEYWORD,moloco
+DOMAIN-SUFFIX,bigoads.com
+DOMAIN-SUFFIX,ad.xiaomi.com
+
+# --- Ad/Attribution Networks bổ sung (2026) ---
+DOMAIN-SUFFIX,bidmachine.io
+DOMAIN-SUFFIX,bidease.com
+DOMAIN-SUFFIX,prebid.org
+DOMAIN-SUFFIX,prebid.com
+DOMAIN-SUFFIX,gumgum.com
+DOMAIN-SUFFIX,smartyads.com
+DOMAIN-SUFFIX,loopme.com
+DOMAIN-SUFFIX,kidoz.net
+DOMAIN-SUFFIX,yieldmo.com
+DOMAIN-SUFFIX,zeotap.com
+DOMAIN-SUFFIX,id5-sync.com
+DOMAIN-SUFFIX,adsmoloco.com
+DOMAIN-SUFFIX,a-mo.net
+DOMAIN-SUFFIX,adtarget.com.tr
+DOMAIN-SUFFIX,vidoomy.com
+
+# --- PHẦN 3: QUẢNG CÁO VIỆT NAM ---
+DOMAIN-SUFFIX,adservice.zaloapp.com
+DOMAIN-SUFFIX,admicro.vn
+DOMAIN-SUFFIX,adsplay.net
+DOMAIN-SUFFIX,adtima.vn
+DOMAIN-SUFFIX,eclick.vn
+DOMAIN-SUFFIX,novaon.vn
+DOMAIN-SUFFIX,nativex.vn
+DOMAIN-SUFFIX,adpia.vn
+DOMAIN-SUFFIX,ants.vn
+DOMAIN-SUFFIX,accesstrade.vn
+DOMAIN-SUFFIX,younetmedia.com
+DOMAIN-SUFFIX,vcmedia.vn
+DOMAIN-SUFFIX,goada.vn
+DOMAIN-SUFFIX,adnetwork.vn
+DOMAIN-SUFFIX,mcads.vn
+DOMAIN-SUFFIX,blueseed.tv
+
+# --- QC In-App Việt Nam bổ sung (08-2026) ---
+DOMAIN-SUFFIX,ads.zalo.me
+DOMAIN-SUFFIX,sp.zalo.me
+DOMAIN-SUFFIX,ads.mp3.zing.vn
+DOMAIN-SUFFIX,log.baomoi.com
+DOMAIN-SUFFIX,c.baomoi.com
+DOMAIN-SUFFIX,ads.vnexpress.net
+DOMAIN-SUFFIX,adx.vnexpress.net
+DOMAIN-SUFFIX,log.kenh14.vn
+DOMAIN-SUFFIX,tracking.zing.vn
+DOMAIN-SUFFIX,ads.24h.com.vn
+DOMAIN-SUFFIX,ads.dantri.com.vn
+DOMAIN-SUFFIX,ads.thanhnien.vn
+DOMAIN-SUFFIX,ads.tuoitre.vn
+
+# --- PHẦN 4: POPUP / REDIRECT / SCAM ---
+DOMAIN-SUFFIX,popads.net
+DOMAIN-SUFFIX,popcash.net
+DOMAIN-SUFFIX,propellerads.com
+DOMAIN-SUFFIX,propellerclick.com
+DOMAIN-SUFFIX,trafficjunky.com
+DOMAIN-SUFFIX,revenuehits.com
+DOMAIN-SUFFIX,exoclick.com
+DOMAIN-SUFFIX,clickadu.com
+DOMAIN-SUFFIX,hilltopads.com
+DOMAIN-SUFFIX,richpush.com
+DOMAIN-SUFFIX,pushengage.com
+DOMAIN-SUFFIX,adsterra.com
+DOMAIN-SUFFIX,adsterratools.com
+DOMAIN-SUFFIX,trafficstars.com
+DOMAIN-SUFFIX,juicyads.com
+DOMAIN-SUFFIX,trafficfactory.biz
+DOMAIN-SUFFIX,clickaine.com
+DOMAIN-SUFFIX,evadav.com
+DOMAIN-SUFFIX,galaksion.com
+DOMAIN-SUFFIX,onclickmx.com
+DOMAIN-SUFFIX,adcash.com
+DOMAIN-SUFFIX,mgcash.com
+DOMAIN-SUFFIX,popunder.net
+DOMAIN-SUFFIX,admaven.com
+DOMAIN-SUFFIX,ad-maven.com
+DOMAIN-SUFFIX,pushwhy.com
+DOMAIN-SUFFIX,push-house.com
+DOMAIN-SUFFIX,partner.pushhouse.com
+DOMAIN-SUFFIX,datsprings.com
+DOMAIN-SUFFIX,zeydoo.com
+DOMAIN-SUFFIX,propu.sh
+DOMAIN-SUFFIX,vignatti.com
+DOMAIN-SUFFIX,mybetterdl.com
+DOMAIN-SUFFIX,clickfuse.com
+
+# --- PHẦN 7: BỔ SUNG AD DOMAINS CÒN THIẾU ---
+DOMAIN-SUFFIX,ads-twitter.com
+DOMAIN-SUFFIX,advertising.com
+DOMAIN-SUFFIX,liadm.com
+DOMAIN-SUFFIX,impression.link
+DOMAIN-SUFFIX,metric.gstatic.com
+DOMAIN-SUFFIX,cm.bilibili.com
+DOMAIN-SUFFIX,data.bilibili.com
+DOMAIN-SUFFIX,zhihu-web-analytics.zhihu.com
+DOMAIN-SUFFIX,sugar.zhihu.com
+DOMAIN-SUFFIX,118.etao.com
+DOMAIN-SUFFIX,adash.m.taobao.com
+DOMAIN-SUFFIX,sclick.net
+DOMAIN-SUFFIX,re.taobao.com
+DOMAIN-SUFFIX,sdk.m.amap.com
+DOMAIN-SUFFIX,coinhive.com
+DOMAIN-SUFFIX,coin-hive.com
+DOMAIN-SUFFIX,authedmine.com
+DOMAIN-SUFFIX,cryptoloot.pro
+DOMAIN-SUFFIX,crypto-loot.com
+DOMAIN-SUFFIX,coinimp.com
+DOMAIN-SUFFIX,webminepool.com
+DOMAIN-SUFFIX,minero.cc
+DOMAIN-SUFFIX,jsecoin.com
+DOMAIN-SUFFIX,coinhive-manager.com
+
+# --- Spotify Podcast Ads & Audio Segments ---
+DOMAIN,audio-sp-sto.pscdn.co
+DOMAIN,audio-sp-ash.pscdn.co
+DOMAIN,audio-sp-dca.pscdn.co
+DOMAIN,audio-sp-lon.pscdn.co
+DOMAIN,podcastads.spotify.com
+DOMAIN-SUFFIX,audio-fa.scdn.co
+DOMAIN-SUFFIX,gads.current.spotify.com
+DOMAIN,adeventtracker.spotify.com
+
+# --- Meta / Facebook Ads bổ sung (08-2026) ---
+DOMAIN-SUFFIX,admarketing.facebook.com
+DOMAIN-SUFFIX,tr.facebook.com
+DOMAIN-SUFFIX,analytics.facebook.com
+
+# --- E-Commerce & Delivery Ads VN (Shopee, Lazada, Grab, Tiki, Sendo) ---
+DOMAIN-SUFFIX,ads.shopee.vn
+DOMAIN-SUFFIX,ad.shopee.vn
+DOMAIN-SUFFIX,tracking.shopee.vn
+DOMAIN-SUFFIX,ad.lazada.vn
+DOMAIN-SUFFIX,log.lazada.vn
+DOMAIN-SUFFIX,ads.grab.com
+DOMAIN-SUFFIX,ad.grab.com
+DOMAIN-SUFFIX,ads.tiki.vn
+DOMAIN-SUFFIX,ads.sendo.vn
+
+# --- Video Streaming & Truyền Hình VN Ads (FPT Play, VTV Go, VieON, ClipTV) ---
+DOMAIN-SUFFIX,ads.fptplay.net
+DOMAIN-SUFFIX,ad.fptplay.vn
+DOMAIN-SUFFIX,ads.vtvgo.vn
+DOMAIN-SUFFIX,ads.vieon.vn
+DOMAIN-SUFFIX,ads.cliptv.vn
+
+# --- Cốc Cốc & Trình duyệt Ads VN ---
+DOMAIN-SUFFIX,qc.coccoc.com
+DOMAIN-SUFFIX,ad.coccoc.com
+
+# --- ByteDance / TikTok Telemetry & Tracking bổ sung ---
+DOMAIN-SUFFIX,mon.zijieapi.com
+DOMAIN-SUFFIX,log.byteoversea.com
+DOMAIN-SUFFIX,log.ibytedtos.com
+
+# --- Redirect / Popunder / Junk Ad Networks (Cloudflare-DNS-AutoSync) ---
+DOMAIN-SUFFIX,monetag.com
+DOMAIN-SUFFIX,deloton.com
+DOMAIN-SUFFIX,onclickperformance.com
+DOMAIN-SUFFIX,onclickalgo.com
+DOMAIN-SUFFIX,propeller-tracking.com
+DOMAIN-SUFFIX,adtrue.com
+DOMAIN-SUFFIX,taboola.com
+DOMAIN-SUFFIX,outbrain.com
+DOMAIN-SUFFIX,yeumoney.com
+DOMAIN-SUFFIX,yeumoney.net
+DOMAIN-SUFFIX,traffic1s.com
+DOMAIN-SUFFIX,laymanganh.com
+DOMAIN-SUFFIX,trafficuser.vn
+DOMAIN-SUFFIX,trafficuser.net
+DOMAIN-SUFFIX,link1s.com
+DOMAIN-SUFFIX,browser.sentry-cdn.com
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,clarity.ms
+DOMAIN-SUFFIX,hotjar.com
+DOMAIN-SUFFIX,mixpanel.com
+DOMAIN-SUFFIX,push-sdk.com
+
+
+# --- Vietnamese & Regional Ad Networks (Verified hostsVN 11-2026 ebf258b8) ---
+DOMAIN-SUFFIX,adtimaserver.vn
+DOMAIN-SUFFIX,adflex.vn
+DOMAIN-SUFFIX,anthill.vn
+DOMAIN-SUFFIX,ambient-platform.com
+DOMAIN-SUFFIX,ambientplatform.vn
+DOMAIN-SUFFIX,ambientdsp.com
+DOMAIN-SUFFIX,novanet.vn
+DOMAIN-SUFFIX,novaon.asia
+DOMAIN-SUFFIX,novaonx.com
+DOMAIN-SUFFIX,gammaplatform.com
+DOMAIN-SUFFIX,dable.io
+DOMAIN-SUFFIX,autoads.asia
+DOMAIN-SUFFIX,bidgear.com
+DOMAIN-SUFFIX,lavanetwork.net
+DOMAIN-SUFFIX,polyad.net
+DOMAIN-SUFFIX,yomedia.vn
+DOMAIN-SUFFIX,adsparc.net
+DOMAIN-SUFFIX,adsparc.com
+DOMAIN-SUFFIX,aiactiv.io
+DOMAIN-SUFFIX,klick.vn
+DOMAIN-SUFFIX,proadscdn.com
+DOMAIN-SUFFIX,adasiaholdings.com
+DOMAIN-SUFFIX,cleverads.vn
+DOMAIN-SUFFIX,adsota.com
+DOMAIN-SUFFIX,cityads.com
+DOMAIN-SUFFIX,fuseplatform.net
+DOMAIN-SUFFIX,mclick.mobi

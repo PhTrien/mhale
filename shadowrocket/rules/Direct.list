@@ -1,0 +1,82 @@
+# --- 13.1 System / Apple / captive / push / CDN ---
+# captive.apple.com removed: already covered by DOMAIN-SUFFIX,apple.com below
+DOMAIN,detectportal.firefox.com
+DOMAIN,connectivitycheck.gstatic.com
+DOMAIN,clients3.google.com
+DOMAIN,www.msftconnecttest.com
+DOMAIN,www.msftncsi.com
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN-SUFFIX,ess.apple.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,me.com
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,ls.apple.com
+DOMAIN-SUFFIX,gsp-ssl.ls.apple.com
+
+# --- 13.3 Popular Vietnamese Apps (stable local access, no broad .vn wildcard) ---
+DOMAIN-SUFFIX,zalo.me
+DOMAIN-SUFFIX,zaloapp.com
+DOMAIN-SUFFIX,shopee.vn
+DOMAIN-SUFFIX,shopeemobile.com
+DOMAIN-SUFFIX,tiki.vn
+DOMAIN-SUFFIX,lazada.vn
+DOMAIN-SUFFIX,grab.com
+DOMAIN-SUFFIX,be.com.vn
+DOMAIN-SUFFIX,fpt.vn
+DOMAIN-SUFFIX,vnexpress.net
+# --- Bổ sung VN Apps (07-2026) ---
+DOMAIN-SUFFIX,sendo.vn
+DOMAIN-SUFFIX,gojek.com
+DOMAIN-SUFFIX,baemin.vn
+DOMAIN-SUFFIX,viettel.vn
+DOMAIN-SUFFIX,vnpt.vn
+DOMAIN-SUFFIX,fptplay.vn
+DOMAIN-SUFFIX,galaxyplay.vn
+DOMAIN-SUFFIX,nhaccuatui.com
+DOMAIN-SUFFIX,zing.vn
+DOMAIN-SUFFIX,kenh14.vn
+DOMAIN-SUFFIX,tuoitre.vn
+DOMAIN-SUFFIX,thanhnien.vn
+# --- Truyền hình & Giải trí VN (tránh geo-lock khi dùng proxy quốc tế) ---
+DOMAIN-SUFFIX,vtv.vn
+DOMAIN-SUFFIX,vtvgo.vn
+DOMAIN-SUFFIX,vieon.vn
+DOMAIN-SUFFIX,tv360.vn
+DOMAIN-SUFFIX,zingmp3.vn
+
+# --- Spotify Audio Streaming CDN (Phát nhạc mượt, chống giật/đứng hình) ---
+DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net
+DOMAIN-SUFFIX,audio4-ak-spotify-com.akamaized.net
+DOMAIN-SUFFIX,heads-ak-spotify-com.akamaized.net
+DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net
+# --- Zero Login Failure (Spotify Dealer, Google OAuth, Firebase Auth, Apple ID) ---
+DOMAIN-SUFFIX,dealer.spotify.com
+DOMAIN-SUFFIX,login.spotify.com
+DOMAIN,accounts.spotify.com
+DOMAIN,auth.spotify.com
+DOMAIN,apresolve.spotify.com
+DOMAIN,login5.spotify.com
+DOMAIN,accounts.google.com
+DOMAIN,accounts.youtube.com
+DOMAIN,oauth2.googleapis.com
+DOMAIN,passkeys.google.com
+DOMAIN,identitytoolkit.googleapis.com
+DOMAIN,securetoken.googleapis.com
+DOMAIN,firebaseinstallations.googleapis.com
+DOMAIN,firestore.googleapis.com
+DOMAIN,firebasestorage.googleapis.com
+DOMAIN-SUFFIX,firebaseio.com
+DOMAIN-SUFFIX,locketcamera.com
+DOMAIN,appleid.apple.com
+
+# --- GitHub / GitLab DIRECT (Đảm bảo tải Script & Rule-Set 100% không bị treo) ---
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,gitlab.com
+DOMAIN-SUFFIX,gitlab.io

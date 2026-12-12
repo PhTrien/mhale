@@ -1,0 +1,16 @@
+[Unit]
+Description=Mhale DoH DNS + HTTPS MITM Proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mhale/vps-dns
+EnvironmentFile=/opt/mhale/vps-dns/.env
+ExecStart=/usr/bin/node /opt/mhale/vps-dns/server.mjs
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

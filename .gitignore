@@ -1,0 +1,9 @@
+# Local secrets & generated certs on VPS
+vps-dns/.env
+vps-dns/certs/
+vps-dns/*.mobileconfig
+
+# Local prompt / OS files
+prompt/
+.DS_Store
+Thumbs.db
