@@ -10,10 +10,13 @@ File `.mobileconfig` của iOS gộp 2 loại payload chuẩn của Apple:
 1. **`com.apple.security.root` (Root CA):** Cài chứng chỉ Root CA tự ký của bạn vào iPhone. Khi bạn bật tin cậy chứng chỉ trong *Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận*, iPhone sẽ tin tưởng các chứng chỉ HTTPS do VPS xuất ra cho các domain mục tiêu.
 2. **`com.apple.dnsSettings.managed` (Encrypted DNS - DoH):** Cấu hình iOS sử dụng **DNS-over-HTTPS** (`https://doh.yourdomain.com/...`) **CHỈ RIÊNG** cho danh sách domain nằm trong `SupplementalMatchDomains` (ví dụ `api.revenuecat.com`, `firebaseremoteconfig.googleapis.com`, `api.locketcamera.com`, `*spotify.com`).
    - Toàn bộ ứng dụng khác (ngân hàng, game, Facebook, TikTok, duyệt web...) vẫn dùng DNS bình thường và đi thẳng ra Internet — **không qua VPN, không tốn pin, không chậm mạng**.
-   - Trong cùng 1 file `.mobileconfig` có thể chứa sẵn **3 cấu hình DNS** để bạn chọn chuyển đổi ngay trong Cài đặt iPhone (giống `locket_com.mobileconfig`):
-     - `Locket + Spotify (Combo)` → `/combo-dns-query`
+   - Trong cùng 1 file `.mobileconfig` có sẵn **6 cấu hình DNS** cho **5 ứng dụng** để bạn chọn chuyển đổi ngay trong Cài đặt iPhone (giống `locket_com.mobileconfig`):
+     - `5in1 (Locket + Spotify + YT + CamScanner + Truecaller)` → `/all5-dns-query` [Mặc định]
      - `Locket Gold DNS` → `/dns-query`
      - `Spotify Premium DNS` → `/spotify-dns-query`
+     - `YouTube AdBlock DNS` → `/youtube-dns-query`
+     - `CamScanner VIP DNS` → `/camscanner-dns-query`
+     - `Truecaller Gold DNS` → `/truecaller-dns-query`
 
 ### Luồng gói tin trên VPS (chỉ dùng 1 IPv4 + 1 cổng 443)
 

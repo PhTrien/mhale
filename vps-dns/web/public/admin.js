@@ -147,12 +147,14 @@ function renderUsers() {
           </div>
 
           <div class="uc-row">
-            <span class="uc-label">Gói DNS (3 loại):</span>
+            <span class="uc-label">Gói DNS (5 App):</span>
             <select class="dns-select-inline" data-action="change-plan">
-              <option value="all9" ${u.dnsPlan === "all9" ? "selected" : ""}>⭐ 9in1 (Tất cả 9 App)</option>
-              <option value="combo" ${u.dnsPlan === "combo" ? "selected" : ""}>⭐ Locket + Spotify (Combo)</option>
+              <option value="all5" ${u.dnsPlan === "all5" ? "selected" : ""}>⭐ 5in1 (Tất cả 5 App)</option>
               <option value="locket" ${u.dnsPlan === "locket" ? "selected" : ""}>💛 Locket Gold DNS</option>
               <option value="spotify" ${u.dnsPlan === "spotify" ? "selected" : ""}>🎧 Spotify Premium DNS</option>
+              <option value="youtube" ${u.dnsPlan === "youtube" ? "selected" : ""}>▶️ YouTube AdBlock DNS</option>
+              <option value="camscanner" ${u.dnsPlan === "camscanner" ? "selected" : ""}>📄 CamScanner VIP DNS</option>
+              <option value="truecaller" ${u.dnsPlan === "truecaller" ? "selected" : ""}>📞 Truecaller Gold DNS</option>
             </select>
           </div>
 
@@ -267,9 +269,9 @@ $("openAddModalBtn").addEventListener("click", () => {
   $("fId").value = "";
   $("fUsername").value = "";
   $("fUid").value = "";
-  $("fPackageName").value = "LOCKETGOLD 💛 Vĩnh Viễn";
+  $("fPackageName").value = "5in1 VIP 💛 Vĩnh Viễn";
   $("fCtvLabel").value = "CTV: Bạn (#99120)";
-  $("fDnsPlan").value = "all9";
+  $("fDnsPlan").value = "all5";
   $("fMaxDevices").value = 2;
   $("fExpiresAt").value = "2099-12-31 23:59:59";
   $("fAvatarUrl").value = "";

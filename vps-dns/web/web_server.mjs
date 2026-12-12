@@ -132,7 +132,7 @@ function readCaBase64Der(caPath = WEB_CONFIG.caCertPath) {
 
 function buildPublicUserView(user, baseUrl) {
   const active = isUserActive(user);
-  const plan = DNS_PLANS[user.dnsPlan] || DNS_PLANS.all9;
+  const plan = DNS_PLANS[user.dnsPlan] || DNS_PLANS.all5;
   const canDownload =
     active &&
     user.downloadUnlocked &&
@@ -267,7 +267,7 @@ export function createWebServer(overrides = {}) {
           caDisplayName: "Mhale Root CA",
           identifier: `com.mhale.dns.${user.username}`,
           userToken: user.token,
-          preferredPlan: user.dnsPlan === "locket" ? "locket" : user.dnsPlan === "spotify" ? "spotify" : "combo",
+          preferredPlan: DNS_PLANS[user.dnsPlan] ? user.dnsPlan : "all5",
         });
 
         const buf = Buffer.from(xml, "utf8");
@@ -306,7 +306,7 @@ export function createWebServer(overrides = {}) {
           const users = db.users.map((u) => ({
             ...u,
             active: isUserActive(u, nowMs),
-            dnsPlanLabel: (DNS_PLANS[u.dnsPlan] || DNS_PLANS.all9).label,
+            dnsPlanLabel: (DNS_PLANS[u.dnsPlan] || DNS_PLANS.all5).label,
             downloadUrl: `${baseUrl}/dl/${u.token}.mobileconfig`,
             activateUrl: `${baseUrl}/?u=${encodeURIComponent(u.username)}`,
           }));

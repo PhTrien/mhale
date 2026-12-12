@@ -10,10 +10,10 @@ import crypto from "node:crypto";
 const DEFAULT_DB_PATH = process.env.USERS_DB_PATH || path.resolve("data", "users.json");
 
 export const DNS_PLANS = {
-  combo: {
-    id: "combo",
-    label: "Locket + Spotify (Combo)",
-    endpoint: "combo-dns-query",
+  all5: {
+    id: "all5",
+    label: "5in1 (Locket + Spotify + YT + CamScanner + Truecaller)",
+    endpoint: "all5-dns-query",
   },
   locket: {
     id: "locket",
@@ -25,10 +25,20 @@ export const DNS_PLANS = {
     label: "Spotify Premium DNS",
     endpoint: "spotify-dns-query",
   },
-  all9: {
-    id: "all9",
-    label: "9in1 (Tất cả 9 App)",
-    endpoint: "combo-dns-query",
+  youtube: {
+    id: "youtube",
+    label: "YouTube AdBlock DNS",
+    endpoint: "youtube-dns-query",
+  },
+  camscanner: {
+    id: "camscanner",
+    label: "CamScanner VIP DNS",
+    endpoint: "camscanner-dns-query",
+  },
+  truecaller: {
+    id: "truecaller",
+    label: "Truecaller Gold DNS",
+    endpoint: "truecaller-dns-query",
   },
 };
 
@@ -83,11 +93,12 @@ export function createUserRecord(input) {
   const nowIso = new Date().toISOString();
   const token = crypto.randomBytes(12).toString("hex");
   const uid = (input.uid && String(input.uid).trim()) || crypto.randomBytes(14).toString("base64url");
-  const dnsPlan = DNS_PLANS[input.dnsPlan] ? input.dnsPlan : "all9";
+  const dnsPlan = DNS_PLANS[input.dnsPlan] ? input.dnsPlan : "all5";
   const maxDevices = Math.max(1, Math.min(20, Number(input.maxDevices || 2)));
-  const aiLimit = input.aiLimit === null || input.aiLimit === "" || input.aiLimit === undefined
-    ? null
-    : Math.max(0, Number(input.aiLimit));
+  const aiLimit =
+    input.aiLimit === null || input.aiLimit === "" || input.aiLimit === undefined
+      ? null
+      : Math.max(0, Number(input.aiLimit));
 
   return {
     id: crypto.randomUUID(),
@@ -96,7 +107,7 @@ export function createUserRecord(input) {
     token,
     avatarUrl: String(input.avatarUrl || "").trim(),
     ctvLabel: String(input.ctvLabel || "CTV: Bạn (#99120)").trim(),
-    packageName: String(input.packageName || "LOCKETGOLD 💛 Vĩnh Viễn").trim(),
+    packageName: String(input.packageName || "5in1 VIP 💛 Vĩnh Viễn").trim(),
     dnsPlan,
     expiresAt: input.expiresAt || "2099-12-31T23:59:59Z",
     enabled: input.enabled !== false,

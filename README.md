@@ -7,7 +7,7 @@ Dự án được chia làm **2 phần độc lập**, phù hợp với từng n
 | **Cách hoạt động** | Cài 1 file `.mobileconfig` chứa **Encrypted DNS (DoH)** + **Root CA** trỏ các domain mục tiêu về VPS tự dựng | Cài **Shadowrocket** trên iPhone, nhập file `.module` và chạy script JS giải mã HTTPS ngay trên máy |
 | **Có cần bật VPN không?** | **KHÔNG** — dùng native Encrypted DNS của iOS (`SupplementalMatchDomains`), chỉ định tuyến đúng domain cần thiết | **CÓ** — bắt buộc bật VPN của Shadowrocket để bật MITM và chạy script |
 | **Chi phí hạ tầng** | Cần 1 VPS (Ubuntu/Debian) + 1 tên miền (có SSL Let's Encrypt) | Không cần VPS (chỉ cần app Shadowrocket trên iOS) |
-| **Phạm vi tính năng** | Locket Gold (RevenueCat + Firebase Remote Config), chặn QC Spotify; chạy nền 24/7 không hao pin | Full suite: Locket Gold, Photobooth & AI Looks, YouTube, Spotify, SoundCloud, chặn quảng cáo/tracking/cờ bạc |
+| **Phạm vi tính năng** | **5 App (không cần VPN):** Locket Gold, Spotify, YouTube (chặn QC), CamScanner SVIP, Truecaller Gold + Web kích hoạt `@username` & Admin | Full suite: Locket Gold, Photobooth & AI Looks, YouTube, Spotify, SoundCloud, AlightMotion, PicsArt, Wink, Truecaller, Kinemaster, CamScanner, BeautyPlus, Lightroom, Sub-Store & chặn QC |
 | **Hướng dẫn chi tiết** | Xem [`vps-dns/README.md`](./vps-dns/README.md) | Xem [`shadowrocket/README.md`](./shadowrocket/README.md) |
 
 ---

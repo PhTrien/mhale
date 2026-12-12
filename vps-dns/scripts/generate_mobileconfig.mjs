@@ -1,20 +1,19 @@
 #!/usr/bin/env node
 /**
- * Tạo file .mobileconfig cho iPhone (DNS-over-HTTPS + Root CA)
- * Tham khảo cấu trúc từ locket_com.mobileconfig:
- *  - Nhúng chứng chỉ Root CA (com.apple.security.root)
- *  - Tạo 3 cấu hình DNS có thể chuyển đổi trong Cài đặt iPhone:
- *      1. Locket + Spotify (Combo) [Mặc định]
- *      2. Locket Gold DNS
- *      3. Spotify Premium DNS
+ * Tạo file .mobileconfig cho iPhone (DNS-over-HTTPS + Root CA) — 5 Apps:
+ *   1. Locket Gold
+ *   2. Spotify
+ *   3. YouTube
+ *   4. CamScanner
+ *   5. Truecaller
  *
- * Ví dụ chạy:
- *   node scripts/generate_mobileconfig.mjs \
- *     --ca ./certs/ca.crt \
- *     --ip 103.xxx.xxx.xxx \
- *     --domain doh.yourdomain.com \
- *     --name "Mhale DNS (No VPN)" \
- *     --out ./mhale_dns.mobileconfig
+ * Nhúng Root CA + 6 cấu hình DNS chuyển đổi trực tiếp trong Cài đặt iPhone (không cần VPN):
+ *   - 5in1 (Locket + Spotify + YouTube + CamScanner + Truecaller) [Mặc định]
+ *   - Locket Gold DNS
+ *   - Spotify Premium DNS
+ *   - YouTube AdBlock DNS
+ *   - CamScanner VIP DNS
+ *   - Truecaller Gold DNS
  */
 
 import fs from "node:fs";
@@ -86,17 +85,14 @@ export function generateMobileConfig({
   caBase64Der,
   serverIp,
   dohDomain,
-  displayName = "Mhale DNS",
+  displayName = "Mhale DNS 5in1",
   caDisplayName = "Mhale Root CA",
   identifier = "com.mhale.dns.profile",
   userToken = "",
-  preferredPlan = "combo",
+  preferredPlan = "all5",
 }) {
   const rootUuid = crypto.randomUUID();
   const caUuid = crypto.randomUUID();
-  const comboUuid = crypto.randomUUID();
-  const locketUuid = crypto.randomUUID();
-  const spotifyUuid = crypto.randomUUID();
 
   const locketDomains = [
     "api.revenuecat.com",
@@ -116,44 +112,93 @@ export function generateMobileConfig({
     "gew4-spclient.spotify.com",
   ];
 
-  const comboDomains = [...locketDomains, ...spotifyDomains];
+  const youtubeDomains = [
+    "youtubei.googleapis.com",
+    "www.youtube.com",
+    "s.youtube.com",
+  ];
+
+  const camscannerDomains = [
+    "api.intsig.net",
+    "api-cs.intsig.net",
+    "ap1.intsig.net",
+    "api-cs-us.intsig.net",
+    "api-cs-eu.intsig.net",
+  ];
+
+  const truecallerDomains = [
+    "premium-noneu.truecaller.com",
+    "premium-eu.truecaller.com",
+    "premium-asia.truecaller.com",
+    "premium-us.truecaller.com",
+  ];
+
+  const all5Domains = [
+    ...locketDomains,
+    ...spotifyDomains,
+    ...youtubeDomains,
+    ...camscannerDomains,
+    ...truecallerDomains,
+  ];
 
   const cleanDomain = dohDomain.replace(/^https?:\/\//, "").replace(/\/+$/, "");
   const pathPrefix = userToken ? `/u/${userToken}` : "";
 
-  const comboPayload = buildDnsPayload({
-    uuid: comboUuid,
-    displayName: "Locket + Spotify (Combo)",
-    description: "Áp dụng cả Locket Gold & Spotify Premium (Không cần bật VPN)",
-    serverUrl: `https://${cleanDomain}${pathPrefix}/combo-dns-query`,
-    serverIp,
-    domains: comboDomains,
-  });
+  const defs = {
+    all5: buildDnsPayload({
+      uuid: crypto.randomUUID(),
+      displayName: "5in1 (Locket + Spotify + YT + CamScanner + Truecaller)",
+      description: "Áp dụng cả 5 app không cần bật VPN",
+      serverUrl: `https://${cleanDomain}${pathPrefix}/all5-dns-query`,
+      serverIp,
+      domains: all5Domains,
+    }),
+    locket: buildDnsPayload({
+      uuid: crypto.randomUUID(),
+      displayName: "Locket Gold DNS",
+      description: "Chỉ áp dụng cho Locket Gold",
+      serverUrl: `https://${cleanDomain}${pathPrefix}/dns-query`,
+      serverIp,
+      domains: locketDomains,
+    }),
+    spotify: buildDnsPayload({
+      uuid: crypto.randomUUID(),
+      displayName: "Spotify Premium DNS",
+      description: "Chỉ áp dụng cho Spotify",
+      serverUrl: `https://${cleanDomain}${pathPrefix}/spotify-dns-query`,
+      serverIp,
+      domains: spotifyDomains,
+    }),
+    youtube: buildDnsPayload({
+      uuid: crypto.randomUUID(),
+      displayName: "YouTube AdBlock DNS",
+      description: "Chỉ áp dụng chặn quảng cáo YouTube",
+      serverUrl: `https://${cleanDomain}${pathPrefix}/youtube-dns-query`,
+      serverIp,
+      domains: youtubeDomains,
+    }),
+    camscanner: buildDnsPayload({
+      uuid: crypto.randomUUID(),
+      displayName: "CamScanner VIP DNS",
+      description: "Chỉ áp dụng mở khóa CamScanner SVIP",
+      serverUrl: `https://${cleanDomain}${pathPrefix}/camscanner-dns-query`,
+      serverIp,
+      domains: camscannerDomains,
+    }),
+    truecaller: buildDnsPayload({
+      uuid: crypto.randomUUID(),
+      displayName: "Truecaller Gold DNS",
+      description: "Chỉ áp dụng mở khóa Truecaller Gold",
+      serverUrl: `https://${cleanDomain}${pathPrefix}/truecaller-dns-query`,
+      serverIp,
+      domains: truecallerDomains,
+    }),
+  };
 
-  const locketPayload = buildDnsPayload({
-    uuid: locketUuid,
-    displayName: "Locket Gold DNS",
-    description: "Chỉ áp dụng cho Locket Gold (Không cần bật VPN)",
-    serverUrl: `https://${cleanDomain}${pathPrefix}/dns-query`,
-    serverIp,
-    domains: locketDomains,
-  });
-
-  const spotifyPayload = buildDnsPayload({
-    uuid: spotifyUuid,
-    displayName: "Spotify Premium DNS",
-    description: "Chỉ áp dụng cho Spotify (Không cần bật VPN)",
-    serverUrl: `https://${cleanDomain}${pathPrefix}/spotify-dns-query`,
-    serverIp,
-    domains: spotifyDomains,
-  });
-
-  const orderedPayloads =
-    preferredPlan === "locket"
-      ? [locketPayload, comboPayload, spotifyPayload]
-      : preferredPlan === "spotify"
-        ? [spotifyPayload, comboPayload, locketPayload]
-        : [comboPayload, locketPayload, spotifyPayload];
+  const keys = Object.keys(defs);
+  const firstKey = defs[preferredPlan] ? preferredPlan : "all5";
+  const orderedKeys = [firstKey, ...keys.filter((k) => k !== firstKey)];
+  const orderedPayloads = orderedKeys.map((k) => defs[k]);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -162,7 +207,7 @@ export function generateMobileConfig({
     <key>PayloadDisplayName</key>
     <string>${escapeXml(displayName)}</string>
     <key>PayloadDescription</key>
-    <string>Cấu hình Encrypted DNS (DoH) + Root CA không cần Shadowrocket / không cần bật VPN</string>
+    <string>Cấu hình Encrypted DNS (DoH) 5in1: Locket, Spotify, YouTube, CamScanner, Truecaller (Không cần VPN)</string>
     <key>PayloadIdentifier</key>
     <string>${escapeXml(identifier)}</string>
     <key>PayloadRemovalDisallowed</key>
@@ -195,7 +240,7 @@ export function generateMobileConfig({
             <integer>1</integer>
         </dict>
 
-        <!-- 2. Các cấu hình Encrypted DNS (DoH) -->
+        <!-- 2. Các cấu hình Encrypted DNS (DoH) cho 5 App -->
 ${orderedPayloads.join("\n\n")}
     </array>
 </dict>
@@ -208,7 +253,7 @@ if (isMain) {
   const args = parseArgs(process.argv);
   if (!args.ca || !args.ip || !args.domain) {
     console.error(
-      "Cách dùng:\n  node scripts/generate_mobileconfig.mjs --ca ./certs/ca.crt --ip <VPS_IP> --domain <doh.yourdomain.com> [--name 'Mhale DNS'] [--out ./mhale_dns.mobileconfig]"
+      "Cách dùng:\n  node scripts/generate_mobileconfig.mjs --ca ./certs/ca.crt --ip <VPS_IP> --domain <doh.yourdomain.com> [--name 'Mhale DNS 5in1'] [--out ./mhale_dns.mobileconfig]"
     );
     process.exit(1);
   }
@@ -217,10 +262,10 @@ if (isMain) {
     caBase64Der: pemToBase64Der(pem),
     serverIp: args.ip,
     dohDomain: args.domain,
-    displayName: args.name || "Mhale DNS (No VPN)",
+    displayName: args.name || "Mhale DNS 5in1 (No VPN)",
     caDisplayName: args.caname || "Mhale Root CA",
   });
   const outPath = args.out || "./mhale_dns.mobileconfig";
   fs.writeFileSync(outPath, xml, "utf8");
-  console.log(`Đã tạo file cấu hình iPhone: ${outPath}`);
+  console.log(`Đã tạo file cấu hình iPhone (5 App): ${outPath}`);
 }

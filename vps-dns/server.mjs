@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 /**
- * mhale VPS DNS-over-HTTPS (DoH) + HTTPS MITM Reverse Proxy
- * ----------------------------------------------------------
- * Không cần Shadowrocket / không cần bật VPN trên iPhone.
- * iPhone chỉ cài 1 file .mobileconfig (Root CA + Encrypted DNS DoH với SupplementalMatchDomains).
+ * mhale VPS DNS-over-HTTPS (DoH) + HTTPS MITM Reverse Proxy (5-in-1)
+ * ------------------------------------------------------------------
+ * Hỗ trợ 5 ứng dụng không cần Shadowrocket / không cần bật VPN trên iPhone:
+ *   1. Locket Gold (RevenueCat + Firebase Remote Config)
+ *   2. Spotify (chặn quảng cáo endpoint)
+ *   3. YouTube (chặn quảng cáo endpoint trên youtubei / www.youtube.com / s.youtube.com)
+ *   4. CamScanner (mở khóa SVIP & toàn bộ đặc quyền query_property / queryProperty / getPrivilegeItem)
+ *   5. Truecaller (mở khóa Gold subscriptions/status & products/apple)
  *
  * Yêu cầu: Node.js >= 18 (không cần cài thêm gói npm ngoài).
  */
@@ -34,6 +38,7 @@ const CONFIG = {
   logRequests: process.env.LOG_REQUESTS !== "false",
 };
 
+// ===================== DANH SÁCH DOMAIN 5 APP =====================
 const LOCKET_DOMAINS = new Set([
   "api.revenuecat.com",
   "api.rc-backup.com",
@@ -53,7 +58,52 @@ const SPOTIFY_DOMAINS = new Set([
   "gew4-spclient.spotify.com",
 ]);
 
-const COMBO_DOMAINS = new Set([...LOCKET_DOMAINS, ...SPOTIFY_DOMAINS]);
+const YOUTUBE_DOMAINS = new Set([
+  "youtubei.googleapis.com",
+  "www.youtube.com",
+  "s.youtube.com",
+]);
+
+const CAMSCANNER_DOMAINS = new Set([
+  "api.intsig.net",
+  "api-cs.intsig.net",
+  "ap1.intsig.net",
+  "api-cs-us.intsig.net",
+  "api-cs-eu.intsig.net",
+]);
+
+const TRUECALLER_DOMAINS = new Set([
+  "premium-noneu.truecaller.com",
+  "premium-eu.truecaller.com",
+  "premium-asia.truecaller.com",
+  "premium-us.truecaller.com",
+]);
+
+export function isCamScannerHost(host) {
+  return CAMSCANNER_DOMAINS.has(host) || /^ap[a-z0-9-]*\.intsig\.net$/i.test(host);
+}
+
+export function isTruecallerHost(host) {
+  return TRUECALLER_DOMAINS.has(host) || /^premium-[a-z0-9-]+\.truecaller\.com$/i.test(host);
+}
+
+export function matchesAppGroup(group, host) {
+  if (group === "locket") return LOCKET_DOMAINS.has(host);
+  if (group === "spotify") return SPOTIFY_DOMAINS.has(host);
+  if (group === "youtube") return YOUTUBE_DOMAINS.has(host);
+  if (group === "camscanner") return isCamScannerHost(host);
+  if (group === "truecaller") return isTruecallerHost(host);
+  if (group === "all5") {
+    return (
+      LOCKET_DOMAINS.has(host) ||
+      SPOTIFY_DOMAINS.has(host) ||
+      YOUTUBE_DOMAINS.has(host) ||
+      isCamScannerHost(host) ||
+      isTruecallerHost(host)
+    );
+  }
+  return false;
+}
 
 const upstreamResolver = new Resolver();
 upstreamResolver.setServers(CONFIG.upstreamDns);
@@ -81,7 +131,7 @@ function parseDnsQuery(buf) {
       offset += 1;
       break;
     }
-    if ((len & 0xc0) !== 0) return null; // compressed question not expected in simple query
+    if ((len & 0xc0) !== 0) return null;
     offset += 1;
     if (offset + len > buf.length) return null;
     labels.push(buf.subarray(offset, offset + len).toString("ascii"));
@@ -113,31 +163,29 @@ function ipv4ToBuffer(ip) {
 function buildDnsResponse(query, ipv4String) {
   const header = Buffer.alloc(12);
   header.writeUInt16BE(query.id, 0);
-  // QR=1, Opcode=0, AA=0, TC=0, RD=(copy), RA=1, RCODE=0
   const rd = query.flags & 0x0100;
   header.writeUInt16BE(0x8080 | rd, 2);
-  header.writeUInt16BE(1, 4); // QDCOUNT = 1
+  header.writeUInt16BE(1, 4);
 
   if (query.qtype === 1 && ipv4String) {
-    // Type A -> trả về IP VPS
-    header.writeUInt16BE(1, 6); // ANCOUNT = 1
+    header.writeUInt16BE(1, 6);
     header.writeUInt16BE(0, 8);
     header.writeUInt16BE(0, 10);
 
     const ipBuf = ipv4ToBuffer(ipv4String);
     const answer = Buffer.alloc(16);
-    answer.writeUInt16BE(0xc00c, 0); // Name pointer to offset 12
-    answer.writeUInt16BE(1, 2); // TYPE A
-    answer.writeUInt16BE(1, 4); // CLASS IN
+    answer.writeUInt16BE(0xc00c, 0);
+    answer.writeUInt16BE(1, 2);
+    answer.writeUInt16BE(1, 4);
     answer.writeUInt32BE(CONFIG.dnsTtl, 6);
-    answer.writeUInt16BE(4, 10); // RDLENGTH
+    answer.writeUInt16BE(4, 10);
     ipBuf.copy(answer, 12);
 
     return Buffer.concat([header, query.questionSection, answer]);
   }
 
-  // Với AAAA (28) hoặc HTTPS/SVCB (65/64): trả về NOERROR rỗng để ép iOS dùng IPv4 + TCP/443 (không nhảy sang QUIC/HTTP3)
-  header.writeUInt16BE(0, 6); // ANCOUNT = 0
+  // Trả NOERROR rỗng cho AAAA (28) và HTTPS/SVCB (65/64) để ép iOS dùng IPv4 + TCP/443 (chặn QUIC)
+  header.writeUInt16BE(0, 6);
   header.writeUInt16BE(0, 8);
   header.writeUInt16BE(0, 10);
   return Buffer.concat([header, query.questionSection]);
@@ -165,26 +213,30 @@ function forwardDnsUdp(queryBuf, upstreamIp = CONFIG.upstreamDns[0], timeoutMs =
   });
 }
 
+function getAppGroupForEndpoint(pathname) {
+  if (pathname === "/all5-dns-query" || pathname === "/combo-dns-query") return "all5";
+  if (pathname === "/dns-query" || pathname === "/locket-dns-query") return "locket";
+  if (pathname === "/spotify-dns-query") return "spotify";
+  if (pathname === "/youtube-dns-query") return "youtube";
+  if (pathname === "/camscanner-dns-query") return "camscanner";
+  if (pathname === "/truecaller-dns-query") return "truecaller";
+  return null;
+}
+
 function resolveDohRoute(pathname) {
-  // Hỗ trợ cả URL chung (/combo-dns-query) và URL theo từng user (/u/<token>/combo-dns-query)
-  const userMatch = pathname.match(/^\/u\/([a-f0-9]{16,64})\/(combo-dns-query|dns-query|locket-dns-query|spotify-dns-query)$/);
+  const userMatch = pathname.match(
+    /^\/u\/([a-f0-9]{16,64})\/(all5-dns-query|combo-dns-query|dns-query|locket-dns-query|spotify-dns-query|youtube-dns-query|camscanner-dns-query|truecaller-dns-query)$/
+  );
   if (userMatch) {
     const token = userMatch[1];
     const endpoint = `/${userMatch[2]}`;
     const user = findUserByToken(token);
     if (!user || !isUserActive(user)) {
-      return { domainSet: null, blockedByUserStatus: true, username: user?.username || token };
+      return { group: null, blockedByUserStatus: true, username: user?.username || token };
     }
-    return { domainSet: getDomainSetForPath(endpoint), blockedByUserStatus: false, username: user.username };
+    return { group: getAppGroupForEndpoint(endpoint), blockedByUserStatus: false, username: user.username };
   }
-  return { domainSet: getDomainSetForPath(pathname), blockedByUserStatus: false, username: null };
-}
-
-function getDomainSetForPath(pathname) {
-  if (pathname === "/dns-query" || pathname === "/locket-dns-query") return LOCKET_DOMAINS;
-  if (pathname === "/spotify-dns-query") return SPOTIFY_DOMAINS;
-  if (pathname === "/combo-dns-query") return COMBO_DOMAINS;
-  return null;
+  return { group: getAppGroupForEndpoint(pathname), blockedByUserStatus: false, username: null };
 }
 
 // ===================== DoH HTTP SERVER =====================
@@ -216,15 +268,24 @@ export function createDohServer() {
         res.end(
           JSON.stringify({
             ok: true,
+            apps: ["locket", "spotify", "youtube", "camscanner", "truecaller"],
             vpsPublicIp: CONFIG.vpsPublicIp,
-            endpoints: ["/combo-dns-query", "/dns-query", "/spotify-dns-query"],
+            endpoints: [
+              "/all5-dns-query",
+              "/combo-dns-query",
+              "/dns-query",
+              "/spotify-dns-query",
+              "/youtube-dns-query",
+              "/camscanner-dns-query",
+              "/truecaller-dns-query",
+            ],
           })
         );
         return;
       }
 
       const route = resolveDohRoute(url.pathname);
-      if (!route.domainSet && !route.blockedByUserStatus) {
+      if (!route.group && !route.blockedByUserStatus) {
         res.writeHead(404, { "content-type": "text/plain" });
         res.end("Not Found");
         return;
@@ -254,12 +315,16 @@ export function createDohServer() {
       }
 
       let dnsResponseBuf;
-      if (route.domainSet && route.domainSet.has(parsed.qname)) {
+      if (route.group && matchesAppGroup(route.group, parsed.qname)) {
         dnsResponseBuf = buildDnsResponse(parsed, CONFIG.vpsPublicIp);
-        log(`[DoH HIJACK] ${route.username ? `@${route.username} ` : ""}${url.pathname} ${parsed.qname} (qtype=${parsed.qtype}) -> ${CONFIG.vpsPublicIp}`);
+        log(
+          `[DoH HIJACK] ${route.username ? `@${route.username} ` : ""}${url.pathname} ${parsed.qname} (qtype=${parsed.qtype}) -> ${CONFIG.vpsPublicIp}`
+        );
       } else {
         dnsResponseBuf = await forwardDnsUdp(dnsQueryBuf);
-        log(`[DoH PASS]   ${route.username ? `@${route.username} (inactive) ` : ""}${url.pathname} ${parsed.qname} (qtype=${parsed.qtype})`);
+        log(
+          `[DoH PASS]   ${route.username ? `@${route.username} (inactive) ` : ""}${url.pathname} ${parsed.qname} (qtype=${parsed.qtype})`
+        );
       }
 
       res.writeHead(200, {
@@ -276,7 +341,9 @@ export function createDohServer() {
   });
 }
 
-// ===================== MITM RESPONSE PATCHERS =====================
+// ===================== MITM PATCHERS (5 APPS) =====================
+
+// 1. Locket Gold (RevenueCat)
 export function patchRevenueCatJson(rawText, userAgent = "") {
   let obj;
   try {
@@ -290,9 +357,7 @@ export function patchRevenueCatJson(rawText, userAgent = "") {
   const expiresIso = "2099-12-31T23:59:59Z";
   const purchaseIso = "2024-01-01T00:00:00Z";
 
-  if (!obj.subscriber || typeof obj.subscriber !== "object") {
-    obj.subscriber = {};
-  }
+  if (!obj.subscriber || typeof obj.subscriber !== "object") obj.subscriber = {};
   const sub = obj.subscriber;
   if (!sub.first_seen) sub.first_seen = purchaseIso;
   if (!sub.original_app_user_id) sub.original_app_user_id = "$RCAnonymousID:mhale";
@@ -301,7 +366,6 @@ export function patchRevenueCatJson(rawText, userAgent = "") {
 
   const uaLower = String(userAgent).toLowerCase();
   const isLocket = uaLower.includes("locket") || uaLower.includes("com.locket");
-
   const entries = isLocket
     ? [
         ["Gold", "locket_1600_1y"],
@@ -343,6 +407,7 @@ export function patchRevenueCatJson(rawText, userAgent = "") {
   return JSON.stringify(obj);
 }
 
+// 1b. Locket Firebase Remote Config
 export function patchFirebaseRemoteConfig(rawText) {
   let obj;
   try {
@@ -363,13 +428,13 @@ export function patchFirebaseRemoteConfig(rawText) {
     custom_themes_enabled: "true",
     paywall_enabled: "false",
   };
-
   for (const [k, v] of Object.entries(overrides)) {
     obj.entries[k] = v;
   }
   return JSON.stringify(obj);
 }
 
+// 2. Spotify Ad Blocking
 function isSpotifyAdPath(host, pathname) {
   if (!host.endsWith("spotify.com")) return false;
   return (
@@ -381,6 +446,183 @@ function isSpotifyAdPath(host, pathname) {
     pathname.startsWith("/canvaz-cache/") ||
     pathname.startsWith("/storylines/")
   );
+}
+
+// 3. YouTube Ad Blocking
+export function isYouTubeAdPath(host, pathname) {
+  if (host === "www.youtube.com" || host === "s.youtube.com") {
+    return (
+      pathname.startsWith("/pagead") ||
+      pathname.startsWith("/ptracking") ||
+      pathname.startsWith("/api/stats/ads") ||
+      pathname.startsWith("/api/stats/qoe?adcontext") ||
+      pathname.includes("adformat") ||
+      pathname.startsWith("/get_midroll_info") ||
+      pathname.startsWith("/get_vmap")
+    );
+  }
+  if (host === "youtubei.googleapis.com") {
+    return pathname.includes("ad_break") || pathname.includes("/youtubei/v1/log_event");
+  }
+  return false;
+}
+
+// 4. CamScanner SVIP (chuyển thể từ CamScanner.js)
+export function patchCamScannerJson(rawText, reqPath) {
+  let obj;
+  try {
+    obj = JSON.parse(rawText);
+  } catch {
+    return rawText;
+  }
+  if (!obj || typeof obj !== "object") return rawText;
+  if (!obj.data || typeof obj.data !== "object") obj.data = {};
+
+  const vip = {
+    group1_paid: 1,
+    ms_first_pay: 0,
+    vip_type: "svip",
+    auto_renewal: true,
+    in_trial: 1,
+    members_page: 0,
+    pc_vip: 1,
+    renew_type: "year",
+    renew_method: "appstore",
+    ys_first_pay: 0,
+    initial_tm: "32662137600",
+    product_id: "com.intsig.camscanner.premiums.oneyear.autorenewable.free.test1",
+    vip_level_info: { score: 0, level: 0, next_score: 1, start_score: 0, create_time: 0 },
+    nxt_renew_tm: "32662137600",
+    last_payment_method: "appstore",
+    grade: 2,
+    svip: 1,
+    expiry: 32662137600,
+    pending: 0,
+    level_info: { level: 1, end_days: 30, days: 1 },
+    inherited_flag: 0,
+    group2_paid: 0,
+  };
+
+  if (reqPath.includes("/purchase/cs/query_property") || reqPath.includes("/purchase/cs/query_prop")) {
+    obj.data.psnl_vip_property = vip;
+    obj.data.fax_balance = "99999";
+    obj.data.used_points = "99999";
+    obj.data.points = "99999";
+    obj.data.pdfword_balance = "100010";
+    obj.data.bookmode_balance = 100010;
+    obj.data.immt_expy_points = "99999";
+    obj.data.ocr_balance = 99999;
+    obj.data.no_login_ocr_balance = "99999";
+    obj.data.CamScanner_RoadMap = 100000;
+  } else if (reqPath.includes("/queryProperty")) {
+    if (!obj.data.ar_property || typeof obj.data.ar_property !== "object") obj.data.ar_property = {};
+    obj.data.ar_property.psnl_vip_property = vip;
+  } else if (reqPath.includes("/getPrivilegeItem")) {
+    obj.data.data = {
+      document: [
+        { balance: -1, item: "CamScanner_Pic2pdf" },
+        { balance: -1, item: "CamScanner_PdfCompress" },
+        { balance: -1, item: "CamScanner_PdfEncrypt" },
+        { balance: -1, item: "CamScanner_FileMerge" },
+        { balance: -1, item: "CamScanner_PdfExtract" },
+        { balance: -1, item: "CamScanner_PdfWatermark" },
+        { balance: -1, item: "CamScanner_PdfSign" },
+        { balance: 99999, item: "CamScanner_Intellect_Erase" },
+      ],
+      transfer: [
+        { balance: -1, item: "CamScanner_ExcelRecoginze" },
+        { balance: -1, item: "CamScanner_RoadMap" },
+        { balance: -1, item: "CamScanner_Pdf2ppt" },
+        { balance: 99999, item: "CamScanner_CloudOCR" },
+      ],
+      other: [
+        { balance: 99999, item: "CamScanner_Translation" },
+        { balance: -1, item: "CamScanner_DirNum" },
+        { balance: -1, item: "CamScanner_IP_REMOVEAD" },
+        { balance: -1, item: "CamScanner_PingTu" },
+        { balance: 99999, item: "CamScanner_Points" },
+        { balance: 99999, item: "CamScanner_Fax_Balance" },
+      ],
+      scaner: [
+        { balance: 99999, item: "CamScanner_ImageRestore" },
+        { balance: -1, item: "CamScanner_Patting" },
+        { balance: 99999, item: "CamScanner_Profile_Card_Format" },
+        { balance: -1, item: "CamScanner_BookMode" },
+        { balance: -1, item: "CamScanner_CertMode" },
+        { balance: -1, item: "CamScanner_HDScan" },
+        { balance: 99999, item: "CamScanner_CloudOCR" },
+      ],
+      pure: [{ balance: -1, item: "CamScanner_IP_REMOVEAD" }],
+    };
+  }
+
+  return JSON.stringify(obj);
+}
+
+// 5. Truecaller Gold (chuyển thể từ TrueCaller.js)
+const TRUECALLER_FEATURES = [
+  { id: "siri_search", rank: 1, status: "Included" },
+  { id: "no_ads", rank: 2, status: "Included" },
+  { id: "spam_blocking", rank: -2147483648, status: "Included" },
+  { id: "extended_spam_blocking", rank: 3, status: "Included" },
+  { id: "caller_id", rank: -2147483648, status: "Included" },
+  { id: "ct_call_recording", rank: 7, status: "Included" },
+  { id: "who_viewed_my_profile", rank: 9, status: "Included" },
+  { id: "incognito_mode", rank: 11, status: "Included" },
+  { id: "premium_badge", rank: 15, status: "Included" },
+  { id: "premium_support", rank: 16, status: "Included" },
+  { id: "live_chat_support", rank: 17, status: "Included" },
+  { id: "premium_app_icon", rank: 19, status: "Included" },
+  { id: "gold_caller_id", rank: 20, status: "Included" },
+];
+
+export function patchTruecallerJson(reqPath) {
+  if (/\/subscriptions\/status/.test(reqPath)) {
+    return JSON.stringify({
+      expire: "9999-01-09T01:01:01Z",
+      start: "2024-01-07T02:32:04Z",
+      paymentProvider: "Apple",
+      isExpired: false,
+      isGracePeriodExpired: false,
+      subscriptionStatus: "INITIAL_BUY",
+      inAppPurchaseAllowed: true,
+      product: {
+        id: "renewable.gold.annual",
+        sku: "renewable.gold.annual",
+        contentType: "subscription",
+        productType: "GoldYearly",
+        isFreeTrial: true,
+      },
+      tier: { id: "gold", feature: TRUECALLER_FEATURES },
+    });
+  }
+  if (/\/products\/apple/.test(reqPath)) {
+    return JSON.stringify({
+      tier: [
+        {
+          id: "gold",
+          product: [
+            {
+              productType: "GoldYearly",
+              id: "renewable.gold.annual",
+              sku: "renewable.gold.annual",
+              contentType: "subscription",
+              rank: 6,
+              paymentProvider: "Apple",
+              clientProductMetadata: {
+                selectionRank: 5,
+                displayOrder: 5,
+                isEntitledPremiumScreenProduct: false,
+              },
+            },
+          ],
+          feature: TRUECALLER_FEATURES,
+          rank: 5,
+        },
+      ],
+    });
+  }
+  return null;
 }
 
 function decompressBody(buf, encoding) {
@@ -397,16 +639,16 @@ export function createMitmServer(tlsOptions) {
     const rawHost = (clientReq.headers.host || "").split(":")[0].toLowerCase();
     const reqPath = clientReq.url || "/";
 
-    if (!rawHost || !COMBO_DOMAINS.has(rawHost)) {
+    if (!rawHost || !matchesAppGroup("all5", rawHost)) {
       clientRes.writeHead(403, { "content-type": "text/plain" });
       clientRes.end("Domain not allowed");
       return;
     }
 
-    // Chặn nhanh quảng cáo Spotify ngay tại VPS
-    if (isSpotifyAdPath(rawHost, reqPath)) {
+    // Chặn nhanh quảng cáo Spotify & YouTube ngay tại VPS
+    if (isSpotifyAdPath(rawHost, reqPath) || isYouTubeAdPath(rawHost, reqPath)) {
       log(`[MITM BLOCK] https://${rawHost}${reqPath}`);
-      const isJson = reqPath.startsWith("/pendragon");
+      const isJson = reqPath.startsWith("/pendragon") || rawHost === "youtubei.googleapis.com";
       clientRes.writeHead(200, {
         "content-type": isJson ? "application/json" : "text/plain",
       });
@@ -425,13 +667,23 @@ export function createMitmServer(tlsOptions) {
       const shouldPatchFrc =
         rawHost === "firebaseremoteconfig.googleapis.com" &&
         reqPath.startsWith("/v1/projects/");
+      const shouldPatchCs =
+        isCamScannerHost(rawHost) &&
+        (reqPath.includes("/purchase/cs/query_prop") ||
+          reqPath.includes("/queryProperty") ||
+          reqPath.includes("/getPrivilegeItem"));
+      const shouldPatchTc =
+        isTruecallerHost(rawHost) &&
+        /\/v\d\/(subscriptions\/status|products\/apple)/.test(reqPath);
+
+      const needJsonPatch = shouldPatchRc || shouldPatchFrc || shouldPatchCs || shouldPatchTc;
 
       const forwardHeaders = { ...clientReq.headers };
       delete forwardHeaders["if-none-match"];
       delete forwardHeaders["if-modified-since"];
       delete forwardHeaders["x-revenuecat-etag"];
       delete forwardHeaders["x-goog-if-none-match"];
-      if (shouldPatchRc || shouldPatchFrc) {
+      if (needJsonPatch) {
         forwardHeaders["accept-encoding"] = "identity";
       }
 
@@ -452,11 +704,14 @@ export function createMitmServer(tlsOptions) {
             const respHeaders = { ...upstreamRes.headers };
             delete respHeaders["transfer-encoding"];
 
-            if ((shouldPatchRc || shouldPatchFrc) && upstreamRes.statusCode === 200) {
+            if (needJsonPatch && upstreamRes.statusCode === 200) {
               const decoded = decompressBody(bodyBuf, respHeaders["content-encoding"]).toString("utf8");
-              const patched = shouldPatchRc
-                ? patchRevenueCatJson(decoded, clientReq.headers["user-agent"])
-                : patchFirebaseRemoteConfig(decoded);
+              let patched = decoded;
+              if (shouldPatchRc) patched = patchRevenueCatJson(decoded, clientReq.headers["user-agent"]);
+              else if (shouldPatchFrc) patched = patchFirebaseRemoteConfig(decoded);
+              else if (shouldPatchCs) patched = patchCamScannerJson(decoded, reqPath);
+              else if (shouldPatchTc) patched = patchTruecallerJson(reqPath) || decoded;
+
               bodyBuf = Buffer.from(patched, "utf8");
               delete respHeaders["content-encoding"];
               delete respHeaders["etag"];
@@ -500,13 +755,16 @@ export function createMitmServer(tlsOptions) {
 }
 
 // ===================== KHỞI CHẠY =====================
-const isMain = import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` ||
+const isMain =
+  import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` ||
   process.argv[1]?.endsWith("server.mjs");
 
 if (isMain) {
   const dohServer = createDohServer();
   dohServer.listen(CONFIG.dohPort, CONFIG.dohHost, () => {
-    console.log(`[DoH]  Listening on http://${CONFIG.dohHost}:${CONFIG.dohPort} (VPS_PUBLIC_IP=${CONFIG.vpsPublicIp})`);
+    console.log(
+      `[DoH]  Listening on http://${CONFIG.dohHost}:${CONFIG.dohPort} (5 Apps: Locket, Spotify, YouTube, CamScanner, Truecaller | VPS_PUBLIC_IP=${CONFIG.vpsPublicIp})`
+    );
   });
 
   if (CONFIG.enableMitm) {

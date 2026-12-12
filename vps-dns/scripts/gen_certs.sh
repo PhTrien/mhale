@@ -37,11 +37,13 @@ extendedKeyUsage = serverAuth
 subjectAltName = @alt_names
 
 [alt_names]
+# 1. Locket Gold
 DNS.1 = api.revenuecat.com
 DNS.2 = api.rc-backup.com
 DNS.3 = firebaseremoteconfig.googleapis.com
 DNS.4 = api.locketcamera.com
 DNS.5 = us-central1-locket-4252a.cloudfunctions.net
+# 2. Spotify
 DNS.6 = spclient.wg.spotify.com
 DNS.7 = apresolve.spotify.com
 DNS.8 = spclient.spotify.com
@@ -50,6 +52,20 @@ DNS.10 = guc3-spclient.spotify.com
 DNS.11 = gue1-spclient.spotify.com
 DNS.12 = gew1-spclient.spotify.com
 DNS.13 = gew4-spclient.spotify.com
+# 3. YouTube
+DNS.14 = youtubei.googleapis.com
+DNS.15 = www.youtube.com
+DNS.16 = s.youtube.com
+# 4. CamScanner
+DNS.17 = api.intsig.net
+DNS.18 = api-cs.intsig.net
+DNS.19 = *.intsig.net
+# 5. Truecaller
+DNS.20 = premium-noneu.truecaller.com
+DNS.21 = premium-eu.truecaller.com
+DNS.22 = premium-asia.truecaller.com
+DNS.23 = premium-us.truecaller.com
+DNS.24 = *.truecaller.com
 EOF
 
 openssl genrsa -out "$OUT_DIR/mitm.key" 2048
