@@ -18,28 +18,28 @@ Dự án được chia làm **2 phần độc lập**, phù hợp với từng n
 mhale/
 ├── README.md                                  # Tổng quan dự án (2 phần)
 ├── locket_com.mobileconfig                    # File .mobileconfig mẫu tham khảo (Root CA + 3 cấu hình DoH)
-├── LocketGold.sgmodule                        # Module Surge/Shadowrocket bản gốc trước đó
-├── js/                                        # Các script Locket bản gốc trước đó
 │
-├── vps-dns/                                   # [PHẦN 1] DNS DoH + MITM trên VPS (Không cần VPN)
+├── vps-dns/                                   # [PHẦN 1] DNS DoH + MITM + Web Kích hoạt & Admin trên VPS (Không cần VPN)
 │   ├── README.md                              # Hướng dẫn chi tiết từ A-Z cách dựng trên VPS & cài iPhone
 │   ├── server.mjs                             # Server Node.js (DoH RFC 8484 + HTTPS MITM Reverse Proxy)
+│   ├── store.mjs                              # Lưu trữ tài khoản & token DoH theo từng user
 │   ├── .env.example                           # File mẫu biến môi trường
+│   ├── web/                                   # Web kích hoạt bằng @username (/) & Quản trị (/admin)
 │   ├── scripts/
 │   │   ├── gen_certs.sh                       # Tạo Root CA (10 năm) & Leaf Cert đa SAN (390 ngày chuẩn iOS)
 │   │   └── generate_mobileconfig.mjs          # Tool sinh file .mobileconfig nhúng Root CA + 3 cấu hình DNS
 │   ├── nginx/
 │   │   ├── stream-sni.conf                    # Nginx SNI Router chia sẻ chung 1 cổng 443 (DoH + MITM)
-│   │   └── doh-vhost.conf                     # Nginx HTTPS vhost cho DoH (Let's Encrypt)
+│   │   └── doh-vhost.conf                     # Nginx HTTPS vhost cho DoH + Web Portal (Let's Encrypt)
 │   └── systemd/
-│       └── mhale-dns-mitm.service             # Service chạy nền 24/7 trên VPS
+│       ├── mhale-dns-mitm.service             # Service DoH + MITM chạy nền 24/7 trên VPS
+│       └── mhale-web.service                  # Service Web kích hoạt & Admin chạy nền 24/7
 │
 └── shadowrocket/                              # [PHẦN 2] Module & Scripts cho Shadowrocket (Phải bật VPN)
     ├── README.md                              # Hướng dẫn cài đặt Shadowrocket chi tiết
     ├── module/
-    │   ├── mhale_Shadowrocket.module          # Bản self-host trỏ toàn bộ js/ & rules/ về repo PhTrien/mhale
-    │   └── Chunn_Shadowrocket.module          # Bản sao gốc từ chunn-suite.hoortoo-nvt.workers.dev
-    ├── js/                                    # Toàn bộ 10 script JS đã sao chép đầy đủ
+    │   └── mhale_Shadowrocket.module          # Module chính (tác giả mhale, toàn bộ js/ & rules/ trỏ về PhTrien/mhale)
+    ├── js/                                    # Toàn bộ 10 script JS (mhale_Locket.js, mhale_Photobooth.js, ...)
     └── rules/                                 # Toàn bộ 7 danh sách rules (Banking VN, Direct, Gaming, Ads...)
 ```
 

@@ -1,15 +1,15 @@
-#!name=👑 Locket Gold & VIP Suite • Nguyễn Văn Trường
-#!desc=✨ Nguyễn Văn Trường (TikTok: @06_chunn) — Locket Gold, Photobooth, AI Looks, YouTube, Spotify, SoundCloud & Chặn QC.
+#!name=👑 Locket Gold & VIP Suite • mhale
+#!desc=✨ mhale — Locket Gold, Photobooth, AI Looks, YouTube, Spotify, SoundCloud & Chặn QC.
 #!version=2.2.50
 #!date=2026-12-12
-#!author=Nguyễn Văn Trường (@06_chunn)
+#!author=mhale
 #!homepage=https://github.com/PhTrien/mhale
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/VIP.png
 #!system=ios
-#!category=👑 Nguyễn Văn Trường
+#!category=👑 mhale
 
 [General]
-# --- Cấu hình lõi mạng & DNS nội bộ (Nguyễn Văn Trường) ---
+# --- Cấu hình lõi mạng & DNS nội bộ (mhale) ---
 ipv6 = false
 bypass-system = true
 dns-server = 1.1.1.1, 8.8.8.8, 1.0.0.1, 8.8.4.4
@@ -26,26 +26,26 @@ hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunction
 
 [Script]
 # Native editable Quote / Breaking News captions routed via [URL Rewrite] 307 below
-# --- 1. Locket Gold, Camera Styles & Remote Config (Nguyễn Văn Trường • @06_chunn) ---
-NVT_Locket_Cfg_Req = type=http-request, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/Chunn_Locket.js?v=2.2.50, timeout=60
-NVT_Locket_Cfg_Res = type=http-response, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/Chunn_Locket.js?v=2.2.50, requires-body=1, max-size=-1, timeout=60
-NVT_Locket_RC_Hdr = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/revenuecat_multi.js?v=2.2.22, timeout=60
-NVT_Locket_RC_Main = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/revenuecat_multi.js?v=2.2.22, requires-body=1, max-size=-1, timeout=60
-NVT_Locket_RC_Bak = type=http-response, pattern=^https:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/revenuecat_multi.js?v=2.2.22, requires-body=1, max-size=-1, timeout=60
+# --- 1. Locket Gold, Camera Styles & Remote Config (mhale) ---
+mhale_Locket_Cfg_Req = type=http-request, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/mhale_Locket.js, timeout=60
+mhale_Locket_Cfg_Res = type=http-response, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/mhale_Locket.js, requires-body=1, max-size=-1, timeout=60
+mhale_Locket_RC_Hdr = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/revenuecat_multi.js, timeout=60
+mhale_Locket_RC_Main = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/revenuecat_multi.js, requires-body=1, max-size=-1, timeout=60
+mhale_Locket_RC_Bak = type=http-response, pattern=^https:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/revenuecat_multi.js, requires-body=1, max-size=-1, timeout=60
 
 # --- 2. Xử lý Photobooth & AI Looks 2 tầng ---
-NVT_Locket_PB_Req = type=http-request, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage(?:\?.*)?$, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/Chunn_Photobooth.js?v=2.2.22, requires-body=1, max-size=-1, timeout=60
-NVT_Locket_PB_Res = type=http-response, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage(?:\?.*)?$, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/Chunn_Photobooth.js?v=2.2.22, requires-body=1, max-size=-1, timeout=60
+mhale_Locket_PB_Req = type=http-request, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage(?:\?.*)?$, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/mhale_Photobooth.js, requires-body=1, max-size=-1, timeout=60
+mhale_Locket_PB_Res = type=http-response, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage(?:\?.*)?$, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/mhale_Photobooth.js, requires-body=1, max-size=-1, timeout=60
 
 # --- 3. Giải trí & Nhạc (SoundCloud, YouTube, Spotify) ---
-NVT_SoundCloud_Go = type=http-response, pattern=^https?:\/\/api-mobile\.soundcloud\.com\/configuration\/ios, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/soundcloud.js?v=2.1.0, requires-body=1, timeout=30
-NVT_YT_Premium = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), requires-body=1, max-size=-1, binary-body-mode=1, timeout=30, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/youtube.response.js, argument='{"lyricLang":"vi","captionLang":"vi","blockUpload":false,"blockImmersive":false,"blockShorts":false,"debug":false}'
-NVT_Spot_Home = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-NoHomeAd.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=10
-NVT_Spot_Search = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-NoSearchAd.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=10
-NVT_Spot_Scroll = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-NoScrollAd.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=10
-NVT_Spot_Gabo = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-gabo.js?v=2.1.0, timeout=10
-NVT_Spot_Proto_A = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-proto-ev3.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=15
-NVT_Spot_Proto_B = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-proto-ev3.js?v=2.1.0, requires-body=1, binary-body-mode=1, timeout=15
+mhale_SoundCloud_Go = type=http-response, pattern=^https?:\/\/api-mobile\.soundcloud\.com\/configuration\/ios, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/soundcloud.js, requires-body=1, timeout=30
+mhale_YT_Premium = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch), requires-body=1, max-size=-1, binary-body-mode=1, timeout=30, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/youtube.response.js, argument='{"lyricLang":"vi","captionLang":"vi","blockUpload":false,"blockImmersive":false,"blockShorts":false,"debug":false}'
+mhale_Spot_Home = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-NoHomeAd.js, requires-body=1, binary-body-mode=1, timeout=10
+mhale_Spot_Search = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-NoSearchAd.js, requires-body=1, binary-body-mode=1, timeout=10
+mhale_Spot_Scroll = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-NoScrollAd.js, requires-body=1, binary-body-mode=1, timeout=10
+mhale_Spot_Gabo = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-gabo.js, timeout=10
+mhale_Spot_Proto_A = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-proto-ev3.js, requires-body=1, binary-body-mode=1, timeout=15
+mhale_Spot_Proto_B = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/js/spot-proto-ev3.js, requires-body=1, binary-body-mode=1, timeout=15
 
 [Header Rewrite]
 # --- Xóa cache header để ép tải cấu hình mới ---

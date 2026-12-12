@@ -9,16 +9,15 @@ Phần này chứa toàn bộ file module, 10 script JS và 7 bộ rules đượ
 ## 1. Danh sách tệp đã sao chép
 
 ### File Module (`module/`)
-- [`module/mhale_Shadowrocket.module`](./module/mhale_Shadowrocket.module): **Khuyên dùng** — toàn bộ `script-path` và `RULE-SET` đã được trỏ về `https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/...` (tự chủ mã nguồn trên GitHub).
-  - *Ghi chú:* 2 quy tắc `[URL Rewrite]` xử lý động server-side (`generateCaption` và `pb-result`) vẫn giữ URL Worker gốc vì cần backend render ảnh/caption động.
-- [`module/Chunn_Shadowrocket.module`](./module/Chunn_Shadowrocket.module): Bản sao nguyên gốc từ `chunn-suite.hoortoo-nvt.workers.dev`.
+- [`module/mhale_Shadowrocket.module`](./module/mhale_Shadowrocket.module): Tác giả **mhale** — toàn bộ `script-path` và `RULE-SET` đều trỏ trực tiếp về `https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/...`.
+  - *Ghi chú:* 2 quy tắc `[URL Rewrite]` xử lý động server-side (`generateCaption` và `pb-result`) vẫn giữ URL Worker xử lý ảnh/caption động.
 
 ### Scripts (`js/`) — 10 tệp
 | Tệp | Chức năng |
 | :--- | :--- |
-| `js/Chunn_Locket.js` | Chỉnh sửa Firebase Remote Config cho Locket Gold, Camera Styles, Photobooth & AI Looks |
+| `js/mhale_Locket.js` | Chỉnh sửa Firebase Remote Config cho Locket Gold, Camera Styles, Photobooth & AI Looks |
 | `js/revenuecat_multi.js` | Mở khóa RevenueCat VIP/Gold cho Locket và 130+ app dùng RevenueCat |
-| `js/Chunn_Photobooth.js` | Xử lý request/response Photobooth & AI Looks 2 tầng |
+| `js/mhale_Photobooth.js` | Xử lý request/response Photobooth & AI Looks 2 tầng |
 | `js/soundcloud.js` | Mở khóa cấu hình SoundCloud Go+ trên iOS |
 | `js/youtube.response.js` | Chặn quảng cáo & hỗ trợ tính năng YouTube (phụ đề/lyric tiếng Việt) |
 | `js/spot-NoHomeAd.js` | Xóa quảng cáo trang chủ Spotify |
