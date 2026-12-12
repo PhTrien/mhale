@@ -36,7 +36,7 @@ const WEB_CONFIG = {
   siteName: process.env.SITE_NAME || "MHALE Network Tools",
   shadowrocketModuleUrl:
     process.env.SHADOWROCKET_MODULE_URL ||
-    "https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/module/mhale_Shadowrocket.module",
+    "https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/module/ALL_IN_ONE_BY_MHALE.sgmodule",
   dbPath: process.env.USERS_DB_PATH || path.resolve(__dirname, "..", "data", "users.json"),
 };
 

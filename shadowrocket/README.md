@@ -9,15 +9,23 @@ Phần này chứa toàn bộ file module, 10 script JS và 7 bộ rules đượ
 ## 1. Danh sách tệp đã sao chép
 
 ### File Module (`module/`)
-- [`module/mhale_Shadowrocket.module`](./module/mhale_Shadowrocket.module): Tác giả **mhale** — toàn bộ `script-path` và `RULE-SET` đều trỏ trực tiếp về `https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/...`.
-  - *Ghi chú:* 2 quy tắc `[URL Rewrite]` xử lý động server-side (`generateCaption` và `pb-result`) vẫn giữ URL Worker xử lý ảnh/caption động.
+- [`module/ALL_IN_ONE_BY_MHALE.sgmodule`](./module/ALL_IN_ONE_BY_MHALE.sgmodule): **All-in-One Pro v3.0 (Khuyên dùng)** — gộp toàn bộ bộ Locket Gold/Photobooth/AI Looks + YouTube + Spotify + SoundCloud + chặn QC mới nhất với 9 app VIP từ bản `ShadowrocketConfig` cũ (`Sub-Store`, `AlightMotion`, `PicsArt`, `Wink`, `Truecaller`, `Kinemaster`, `CamScanner`, `BeautyPlus`, `Lightroom`).
+- [`module/mhale_Shadowrocket.module`](./module/mhale_Shadowrocket.module): Bản gọn — Locket Gold, Photobooth, AI Looks, YouTube, Spotify, SoundCloud & Chặn QC.
 
-### Scripts (`js/`) — 10 tệp
+### Scripts (`js/`) — 18 tệp
 | Tệp | Chức năng |
 | :--- | :--- |
 | `js/mhale_Locket.js` | Chỉnh sửa Firebase Remote Config cho Locket Gold, Camera Styles, Photobooth & AI Looks |
 | `js/revenuecat_multi.js` | Mở khóa RevenueCat VIP/Gold cho Locket và 130+ app dùng RevenueCat |
 | `js/mhale_Photobooth.js` | Xử lý request/response Photobooth & AI Looks 2 tầng |
+| `js/AlightMotion.js` | Mở khóa AlightMotion Pro |
+| `js/PicsArt.js` | Mở khóa PicsArt Gold |
+| `js/WinkVipCrack.js` | Mở khóa Wink VIP |
+| `js/TrueCaller.js` | Mở khóa Truecaller Gold |
+| `js/Kinemaster.js` | Mở khóa Kinemaster Premium |
+| `js/CamScanner.js` | Mở khóa CamScanner Pro |
+| `js/BeautyPlus.js` | Mở khóa BeautyPlus VIP |
+| `js/lightroom.js` | Mở khóa Adobe Lightroom Premium |
 | `js/soundcloud.js` | Mở khóa cấu hình SoundCloud Go+ trên iOS |
 | `js/youtube.response.js` | Chặn quảng cáo & hỗ trợ tính năng YouTube (phụ đề/lyric tiếng Việt) |
 | `js/spot-NoHomeAd.js` | Xóa quảng cáo trang chủ Spotify |
@@ -44,7 +52,7 @@ Phần này chứa toàn bộ file module, 10 script JS và 7 bộ rules đượ
 2. Vào tab **Cấu hình (Config)** → chọn mục **Mô-đun (Module)** → nhấn dấu **`+`** góc trên bên phải.
 3. Dán link Raw sau và nhấn **Tải về (Download)**:
    ```text
-   https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/module/mhale_Shadowrocket.module
+   https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/module/ALL_IN_ONE_BY_MHALE.sgmodule
    ```
 4. Tích chọn bật module vừa tải.
 

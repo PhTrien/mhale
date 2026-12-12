@@ -38,8 +38,9 @@ mhale/
 └── shadowrocket/                              # [PHẦN 2] Module & Scripts cho Shadowrocket (Phải bật VPN)
     ├── README.md                              # Hướng dẫn cài đặt Shadowrocket chi tiết
     ├── module/
-    │   └── mhale_Shadowrocket.module          # Module chính (tác giả mhale, toàn bộ js/ & rules/ trỏ về PhTrien/mhale)
-    ├── js/                                    # Toàn bộ 10 script JS (mhale_Locket.js, mhale_Photobooth.js, ...)
+    │   ├── ALL_IN_ONE_BY_MHALE.sgmodule       # [Khuyên dùng] All-in-One Pro v3.0 (Locket, YT, Spotify, SoundCloud, AlightMotion, PicsArt, Wink, Truecaller, Kinemaster, CamScanner, BeautyPlus, Lightroom, Sub-Store)
+    │   └── mhale_Shadowrocket.module          # Bản gọn (Locket Gold, Photobooth, AI Looks, YouTube, Spotify, SoundCloud & Chặn QC)
+    ├── js/                                    # Toàn bộ 18 script JS tự chủ trên PhTrien/mhale
     └── rules/                                 # Toàn bộ 7 danh sách rules (Banking VN, Direct, Gaming, Ads...)
 ```
 
@@ -57,6 +58,11 @@ mhale/
 
 ### Phần 2: Dùng Shadowrocket (Bật VPN Shadowrocket)
 Đọc hướng dẫn chi tiết tại [`shadowrocket/README.md`](./shadowrocket/README.md). Link nhập nhanh trong Shadowrocket (**Config → Module → +**):
-```text
-https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/module/mhale_Shadowrocket.module
-```
+- **All-in-One Pro v3.0 (Đầy đủ tất cả app):**
+  ```text
+  https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/module/ALL_IN_ONE_BY_MHALE.sgmodule
+  ```
+- **Bản gọn (Locket + YouTube + Spotify + SoundCloud):**
+  ```text
+  https://raw.githubusercontent.com/PhTrien/mhale/main/shadowrocket/module/mhale_Shadowrocket.module
+  ```
